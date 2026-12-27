@@ -4,280 +4,419 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KareVizyon – Film və Serial Platforması</title>
+<title>KareVizyon</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:#fff;font-family:Arial,sans-serif}
-header{height:75px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:#101010;border-bottom:1px solid #292929;position:sticky;top:0;z-index:10}
-.logo{font-size:27px;font-weight:900;color:#ed1024;letter-spacing:1px}
-nav{display:flex;gap:23px}
-nav a{color:#ddd;text-decoration:none;font-size:14px}
-nav a:hover{color:#ed1024}
-.actions{display:flex;gap:10px}
-button{cursor:pointer;border:0;border-radius:5px;padding:12px 18px;font-weight:bold}
-.red{background:#e50920;color:white}
-.dark{background:#292929;color:white}
-.hero{height:490px;padding:110px 7%;background:linear-gradient(90deg,#090909 5%,#090909dd 45%,transparent),linear-gradient(0deg,#090909,transparent 45%),url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1600') center/cover}
-.tag{color:#ff3348;font-weight:bold;letter-spacing:3px;font-size:12px}
-.hero h1{font-size:52px;max-width:600px;margin:15px 0}
-.hero p{max-width:480px;color:#ccc;line-height:1.7}
-.hero-buttons{display:flex;gap:12px;margin-top:25px}
-section{padding:30px 5%}
-.section-head{display:flex;justify-content:space-between;align-items:center}
-h2{font-size:23px}
-.movies{display:grid;grid-template-columns:repeat(5,1fr);gap:17px}
-.movie{background:#171717;border-radius:8px;overflow:hidden;transition:.25s}
-.movie:hover{transform:translateY(-6px);box-shadow:0 8px 25px #e5092030}
-.movie img{width:100%;height:230px;object-fit:cover;display:block}
-.movie-info{padding:12px}
-.movie h3{font-size:15px;margin:0 0 8px}
-.movie p{color:#aaa;font-size:12px;margin:0 0 12px}
-.movie button{width:100%;padding:10px}
-.banner{margin:20px 5%;padding:35px;background:linear-gradient(100deg,#51000a,#160609);border:1px solid #8c1223;border-radius:12px}
-.banner h2{font-size:27px}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.plan{background:#151515;border:1px solid #333;border-radius:10px;padding:25px;text-align:center}
-.plan.featured{border:2px solid #e50920}
-.plan h3{font-size:23px}
-.price{font-size:30px;font-weight:bold;color:#ff263d}
-.plan li{list-style:none;padding:9px;color:#ccc}
-.plan ul{padding:0}
-footer{text-align:center;color:#888;padding:35px;border-top:1px solid #292929}
-.modal{display:none;position:fixed;inset:0;background:#000d;z-index:30;align-items:center;justify-content:center;padding:15px}
-.dialog{background:#171717;border:1px solid #444;border-radius:12px;padding:27px;width:100%;max-width:410px;position:relative}
-.dialog h2{color:#ed1024}
-.dialog input{width:100%;padding:14px;margin:8px 0;background:#292929;border:1px solid #444;color:white;border-radius:5px}
-.dialog button{width:100%;margin-top:10px}
-.close{position:absolute;right:15px;top:12px;background:none;color:white;font-size:23px}
-#previewText{color:#ccc;line-height:1.6}
-#search{background:#222;border:1px solid #444;padding:11px;color:white;border-radius:5px;width:160px}
-#status{text-align:center;color:#ff6877;font-size:13px}
-@media(max-width:700px){
-header{height:auto;min-height:65px;flex-wrap:wrap;padding:13px 4%;gap:12px}
-.logo{font-size:22px}
-nav{order:3;width:100%;justify-content:space-between;gap:8px}
-nav a{font-size:12px}
-.actions button{padding:9px;font-size:12px}
-.hero{height:440px;padding:95px 6% 40px;background-position:center}
-.hero h1{font-size:36px}
-.hero p{font-size:14px}
-.movies{grid-template-columns:repeat(2,1fr);gap:12px}
-.movie img{height:190px}
-.plans{grid-template-columns:1fr}
-#search{width:115px}
-section{padding:22px 4%}
-.banner{margin:15px 4%;padding:23px}
-}
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
+header{background:#080808;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.logo{font-size:27px;font-weight:bold;color:#e50914}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+button{border:0;border-radius:6px;padding:11px 16px;background:#e50914;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#bd0812}
+nav button{background:transparent;padding:8px;color:#ddd}
+nav button:hover{color:white;background:#292929}
+main{padding:25px 5%;min-height:75vh}
+h1,h2{margin-top:10px}
+.hero{background:linear-gradient(90deg,#210609,#161616);padding:35px 25px;border-radius:12px;margin-bottom:25px}
+.hero h1{font-size:34px;margin-bottom:8px}
+.muted{color:#aaa}
+input,textarea,select{width:100%;padding:13px;margin:7px 0 13px;background:#222;color:white;border:1px solid #444;border-radius:6px;font-size:15px}
+textarea{min-height:85px;resize:vertical}
+.search{max-width:500px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:17px}
+.movie{background:#1c1c1c;border-radius:9px;overflow:hidden;cursor:pointer}
+.movie img{width:100%;height:220px;object-fit:cover;background:#292929}
+.movie-info{padding:11px}
+.movie-info h3{font-size:16px;margin:0 0 7px}
+.movie-info p{font-size:13px;color:#aaa;margin:0}
+.panel{background:#191919;border:1px solid #333;padding:20px;border-radius:10px;max-width:650px;margin:20px auto}
+.hidden{display:none!important}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1}
+#message{padding:10px;color:#ffb5b5}
+video{width:100%;max-height:65vh;background:#000;border-radius:8px}
+footer{text-align:center;padding:25px;color:#777;background:#080808}
+.small{font-size:13px;color:#aaa}
+.danger{background:#555}
 </style>
 </head>
 <body>
-
 <header>
-<div class="logo">KAREVİZYON</div>
-<nav>
-<a href="#">Ana səhifə</a>
-<a href="#films">Filmlər</a>
-<a href="#series">Seriallar</a>
-<a href="#plans">Abunəlik</a>
-</nav>
-<div class="actions">
-<button class="dark" onclick="openAuth('login')">Giriş</button>
-<button class="red" onclick="openAuth('signup')">Qeydiyyat</button>
-</div>
+  <div class="logo">KareVizyon</div>
+  <nav>
+    <button onclick="showPage('home')">Ana səhifə</button>
+    <button onclick="showPage('films')">Filmlər</button>
+    <button onclick="showPage('plans')">Abunəliklər</button>
+  </nav>
+  <div class="row" style="flex:0;align-items:center">
+    <button id="loginBtn" onclick="showPage('auth')">Giriş</button>
+    <button id="profileBtn" class="hidden" onclick="showPage('profile')">Profilim</button>
+    <button id="adminBtn" class="hidden" onclick="showPage('admin')">Admin paneli</button>
+    <button id="logoutBtn" class="hidden danger" onclick="logout()">Çıxış</button>
+  </div>
 </header>
-  
-<div id="profilePage" style="display:none;background:#171717;border:1px solid #444;border-radius:15px;padding:30px;margin:30px 5%;color:white">
-  <h1 style="color:#ed1024">👤 Mənim profilim</h1>
-  <p>Salam, KareVizyon istifadəçisi!</p>
-  <p>E-poçt: <strong id="profileEmail"></strong></p>
-  <hr style="border-color:#444">
-  <h3>⭐ Abunəliyim</h3>
-  <p>Free – Pulsuz paket</p>
-  <h3>🎬 Baxış siyahım</h3>
-  <p>Sevimli filmlərin burada görünəcək.</p>
-  <h3>⚙️ Hesabım</h3>
-  <p>Hesabın KareVizyon ilə qorunur.</p>
-</div>
 
+<main>
+  <section id="homePage">
+    <div class="hero">
+      <h1 id="welcome">KareVizyon-a xoş gəlmisən!</h1>
+      <p>Sevdiyin filmləri burada kəşf et.</p>
+      <button onclick="showPage('films')">Filmlərə bax</button>
+    </div>
+    <h2>Son əlavə olunan filmlər</h2>
+    <div id="homeMovies" class="grid"></div>
+  </section>
 
-<div class="hero">
-<div class="tag">KAREVİZYON ORIGINAL</div>
-<h1>Kino dünyası artıq səninlədir.</h1>
-<p>Ən maraqlı filmlər, unudulmaz seriallar və möhtəşəm hekayələr. Öz kino dünyanı kəşf et!</p>
-<div class="hero-buttons">
-<button class="red" onclick="document.getElementById('films').scrollIntoView({behavior:'smooth'})">▶ Filmləri kəşf et</button>
-<button class="dark" onclick="showPreview('KareVizyon','KareVizyon kino dünyasına xoş gəlmisən!')">ⓘ Daha ətraflı</button>
-</div>
-</div>
+  <section id="filmsPage" class="hidden">
+    <h1>Filmlər</h1>
+    <input class="search" id="searchInput" placeholder="Film adı və ya janr axtar..." oninput="searchMovies()">
+    <div id="allMovies" class="grid"></div>
+  </section>
 
-<section id="films">
-<div class="section-head">
-<h2>🔥 Populyar filmlər</h2>
-<input id="search" placeholder="Film axtar..." oninput="searchMovies()">
-</div>
-<div class="movies" id="movieList">
-<div class="movie"><img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=500" alt="Film"><div class="movie-info"><h3>Kino dünyası</h3><p>Drama · Film</p><button class="red" onclick="showPreview('Kino dünyası','Bu film haqqında məlumat tezliklə əlavə olunacaq.')">Önizləmə</button></div></div>
-<div class="movie"><img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=500" alt="Film"><div class="movie-info"><h3>Son macəra</h3><p>Macəra · Film</p><button class="red" onclick="showPreview('Son macəra','Bu film haqqında məlumat tezliklə əlavə olunacaq.')">Önizləmə</button></div></div>
-<div class="movie"><img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=500" alt="Film"><div class="movie-info"><h3>Kino gecəsi</h3><p>Fantastika · Film</p><button class="red" onclick="showPreview('Kino gecəsi','Bu film haqqında məlumat tezliklə əlavə olunacaq.')">Önizləmə</button></div></div>
-<div class="movie"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500" alt="Film"><div class="movie-info"><h3>Yeni dünya</h3><p>Macəra · Film</p><button class="red" onclick="showPreview('Yeni dünya','Bu film haqqında məlumat tezliklə əlavə olunacaq.')">Önizləmə</button></div></div>
-<div class="movie"><img src="https://images.unsplash.com/photo-1503095396549-807759245b35?w=500" alt="Film"><div class="movie-info"><h3>Gecə hekayəsi</h3><p>Drama · Film</p><button class="red" onclick="showPreview('Gecə hekayəsi','Bu film haqqında məlumat tezliklə əlavə olunacaq.')">Önizləmə</button></div></div>
-</div>
-</section>
+  <section id="authPage" class="hidden">
+    <div class="panel">
+      <h2 id="authTitle">Hesaba daxil ol</h2>
+      <div id="usernameWrap" class="hidden">
+        <label>İstifadəçi adı</label>
+        <input id="username" placeholder="Adını yaz">
+      </div>
+      <label>E-poçt</label>
+      <input id="email" type="email" placeholder="E-poçt ünvanın">
+      <label>Şifrə</label>
+      <input id="password" type="password" placeholder="Şifrə">
+      <button id="authSubmit" onclick="submitAuth()">Daxil ol</button>
+      <p class="small" id="switchText">Hesabın yoxdur? <a href="#" onclick="toggleAuth();return false" style="color:#ff5555">Qeydiyyatdan keç</a></p>
+      <div id="message"></div>
+    </div>
+  </section>
 
-<div class="banner">
-<div class="tag">SƏNİN KİNO DÜNYAN</div>
-<h2>Sevdiyin hekayələri qaçırma!</h2>
-<p>Qeydiyyatdan keç və KareVizyon ailəsinə qoşul.</p>
-<button class="red" onclick="openAuth('signup')">İndi qeydiyyatdan keç</button>
-</div>
+  <section id="profilePage" class="hidden">
+    <div class="panel">
+      <h1>Profilim</h1>
+      <p>İstifadəçi adı: <strong id="profileName"></strong></p>
+      <p>E-poçt: <span id="profileEmail"></span></p>
+      <p>Abunəlik: <span id="profilePlan">Free</span></p>
+    </div>
+  </section>
 
-<section id="series">
-<h2>📺 Seriallar</h2>
-<p style="color:#aaa">Ən maraqlı seriallar tezliklə burada olacaq.</p>
-</section>
+  <section id="plansPage" class="hidden">
+    <h1>Abunəliklər</h1>
+    <div class="grid">
+      <div class="panel"><h2>Free</h2><h3>Pulsuz</h3><p>Əsas imkanlar</p></div>
+      <div class="panel"><h2>Standard</h2><h3>5 AZN / ay</h3><p>Standard plan</p></div>
+      <div class="panel"><h2>Premium</h2><h3>10 AZN / ay</h3><p>Premium plan</p></div>
+    </div>
+    <p class="small">Abunəlik paketləri hazırda nümayiş üçündür. Onlayn ödəniş hələ qoşulmayıb.</p>
+  </section>
 
-<section id="plans">
-<h2>⭐ Abunəlik paketləri</h2>
-<div class="plans">
-<div class="plan">
-<h3>Free</h3><div class="price">0 ₼</div>
-<ul><li>Pulsuz məzmun</li><li>Əsas kataloq</li><li>Bir profil</li></ul>
-<button class="dark" onclick="openAuth('signup')">Başla</button>
-</div>
-<div class="plan featured">
-<div class="tag">ƏN ÇOX SEÇİLƏN</div>
-<h3>Standard</h3><div class="price">5.99 ₼</div>
-<ul><li>Daha çox film və serial</li><li>Yüksək keyfiyyət</li><li>Bir profil</li></ul>
-<button class="red" onclick="comingSoon()">Seç</button>
-</div>
-<div class="plan">
-<h3>Premium</h3><div class="price">9.99 ₼</div>
-<ul><li>Bütün əlçatan məzmun</li><li>Ən yüksək keyfiyyət</li><li>Bir profil</li></ul>
-<button class="red" onclick="comingSoon()">Seç</button>
-</div>
-</div>
-<p style="text-align:center;color:#888;font-size:12px">Abunəlik qiymətləri nümunədir. Real ödəniş sistemi hələ aktiv deyil.</p>
-</section>
+  <section id="adminPage" class="hidden">
+    <div class="panel">
+      <h1>Admin paneli</h1>
+      <p class="muted">Buradan əlavə etdiyin filmlər bütün istifadəçilərə görünəcək.</p>
+      <label>Film adı</label>
+      <input id="movieTitle" placeholder="Məsələn: Film adı">
+      <label>Janr</label>
+      <input id="movieGenre" placeholder="Dram, komediya...">
+      <label>Film haqqında</label>
+      <textarea id="movieDescription" placeholder="Filmin qısa təsviri"></textarea>
+      <label>Poster şəkli</label>
+      <input id="posterFile" type="file" accept="image/*">
+      <label>Video faylı</label>
+      <input id="videoFile" type="file" accept="video/*">
+      <button id="uploadBtn" onclick="uploadMovie()">Filmi yüklə</button>
+      <div id="uploadMessage"></div>
+    </div>
+    <h2>Yüklədiyin filmlər</h2>
+    <div id="adminMovies" class="grid"></div>
+  </section>
 
-<footer>© 2026 KareVizyon · Bütün hüquqlar qorunur.</footer>
+  <section id="watchPage" class="hidden">
+    <button class="danger" onclick="showPage('films')">← Geri</button>
+    <div class="panel" style="max-width:900px">
+      <h1 id="watchTitle"></h1>
+      <video id="watchVideo" controls playsinline></video>
+      <p id="watchGenre" class="muted"></p>
+      <p id="watchDescription"></p>
+    </div>
+  </section>
+</main>
 
-<div class="modal" id="authModal">
-<div class="dialog">
-<button class="close" onclick="closeModal('authModal')">×</button>
-<h2 id="authTitle">Qeydiyyat</h2>
-<p id="authDescription">KareVizyon ailəsinə qoşul.</p>
-<input id="email" type="email" placeholder="E-poçt ünvanın">
-<input id="password" type="password" placeholder="Şifrə">
-<button class="red" id="authButton" onclick="authenticate()">Qeydiyyatdan keç</button>
-<p id="switchText" style="text-align:center;color:#bbb;font-size:13px">Hesabın var? <a href="#" onclick="toggleAuth();return false" style="color:#ff3348">Giriş et</a></p>
-<p id="status"></p>
-</div>
-</div>
-
-<div class="modal" id="previewModal">
-<div class="dialog">
-<button class="close" onclick="closeModal('previewModal')">×</button>
-<div class="tag">KAREVİZYON ÖNİZLƏMƏ</div>
-<h2 id="previewTitle"></h2>
-<p id="previewText"></p>
-<button class="red" onclick="closeModal('previewModal')">Bağla</button>
-</div>
-</div>
+<footer>© 2026 KareVizyon</footer>
 
 <script>
 const SUPABASE_URL = "https://xymfvqzsslwrfkeedlkv.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xpnHx9SHgqZZZUtgvLra6g_5EnZLvro";
-let client = null;
-let authMode = "signup";
+const ADMIN_EMAIL = "akhmedoffyt@gmail.com";
+const BUCKET = "karevizyon-media";
 
-if(window.supabase && SUPABASE_URL.startsWith("https://") && SUPABASE_KEY !== "SUPABASE_PUBLISHABLE_KEY"){
-client = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let currentUser = null;
+let movies = [];
+let isSignup = false;
+
+function showPage(name) {
+  document.querySelectorAll("main section").forEach(s => s.classList.add("hidden"));
+  const page = document.getElementById(name + "Page");
+  if (page) page.classList.remove("hidden");
+  if (name === "profile" && !currentUser) showPage("auth");
+  if (name === "admin" && !isAdmin()) showPage("home");
+  if (name === "films") renderMovies(movies, "allMovies");
+  window.scrollTo(0,0);
 }
 
-function openAuth(mode){
-authMode=mode;
-updateAuth();
-document.getElementById("authModal").style.display="flex";
+function isAdmin() {
+  return currentUser && currentUser.email &&
+    currentUser.email.toLowerCase() === ADMIN_EMAIL;
 }
-function closeModal(id){document.getElementById(id).style.display="none"}
-function toggleAuth(){authMode=authMode==="signup"?"login":"signup";updateAuth()}
-function updateAuth(){
-let signup=authMode==="signup";
-document.getElementById("authTitle").textContent=signup?"Qeydiyyat":"Hesaba giriş";
-document.getElementById("authDescription").textContent=signup?"KareVizyon ailəsinə qoşul.":"Hesabına daxil ol.";
-document.getElementById("authButton").textContent=signup?"Qeydiyyatdan keç":"Giriş et";
-document.getElementById("switchText").innerHTML=signup?'Hesabın var? <a href="#" onclick="toggleAuth();return false" style="color:#ff3348">Giriş et</a>':'Hesabın yoxdur? <a href="#" onclick="toggleAuth();return false" style="color:#ff3348">Qeydiyyatdan keç</a>';
-document.getElementById("status").textContent="";
+
+function updateAccount() {
+  const loggedIn = !!currentUser;
+  document.getElementById("loginBtn").classList.toggle("hidden", loggedIn);
+  document.getElementById("profileBtn").classList.toggle("hidden", !loggedIn);
+  document.getElementById("logoutBtn").classList.toggle("hidden", !loggedIn);
+  document.getElementById("adminBtn").classList.toggle("hidden", !isAdmin());
+
+  if (loggedIn) {
+    const username = currentUser.user_metadata?.username ||
+      currentUser.email.split("@")[0];
+    document.getElementById("welcome").textContent = "Salam, " + username + "!";
+    document.getElementById("profileName").textContent = username;
+    document.getElementById("profileEmail").textContent = currentUser.email;
+  } else {
+    document.getElementById("welcome").textContent = "KareVizyon-a xoş gəlmisən!";
+  }
 }
-async function authenticate(){
-const email=document.getElementById("email").value.trim();
-const password=document.getElementById("password").value;
-const status=document.getElementById("status");
-if(!email||!password){status.textContent="E-poçt və şifrəni daxil et.";return}
-if(!client){status.textContent="Supabase bağlantısı hələ qurulmayıb.";return}
-status.textContent="Gözlə...";
-try{
-let result;
-if(authMode==="signup"){
-result=await client.auth.signUp({email,password});
-}else{
-result=await client.auth.signInWithPassword({email,password});
+
+function toggleAuth() {
+  isSignup = !isSignup;
+  document.getElementById("authTitle").textContent =
+    isSignup ? "Qeydiyyatdan keç" : "Hesaba daxil ol";
+  document.getElementById("authSubmit").textContent =
+    isSignup ? "Qeydiyyat" : "Daxil ol";
+  document.getElementById("usernameWrap").classList.toggle("hidden", !isSignup);
+  document.getElementById("switchText").innerHTML = isSignup
+    ? 'Artıq hesabın var? <a href="#" onclick="toggleAuth();return false" style="color:#ff5555">Daxil ol</a>'
+    : 'Hesabın yoxdur? <a href="#" onclick="toggleAuth();return false" style="color:#ff5555">Qeydiyyatdan keç</a>';
+  document.getElementById("message").textContent = "";
 }
-if(result.error)throw result.error;
-status.textContent=authMode==="signup"?"Qeydiyyat yaradıldı. E-poçtunu təsdiqlə.":"Uğurla daxil oldun!";
-}catch(e){status.textContent=e.message}
+
+async function submitAuth() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const username = document.getElementById("username").value.trim();
+  const message = document.getElementById("message");
+
+  if (!email || !password) {
+    message.textContent = "E-poçt və şifrəni yaz.";
+    return;
+  }
+  if (isSignup && !username) {
+    message.textContent = "İstifadəçi adını yaz.";
+    return;
+  }
+
+  message.textContent = "Zəhmət olmasa gözlə...";
+  let result;
+
+  if (isSignup) {
+    result = await db.auth.signUp({
+      email,
+      password,
+      options: { data: { username } }
+    });
+    if (!result.error) {
+      message.textContent = result.data.session
+        ? "Qeydiyyat tamamlandı!"
+        : "E-poçtuna təsdiq məktubu göndərildi. Məktubdakı linkə daxil ol, sonra giriş et.";
+      if (result.data.session) showPage("home");
+    }
+  } else {
+    result = await db.auth.signInWithPassword({email,password});
+    if (!result.error) {
+      currentUser = result.data.user;
+      updateAccount();
+      await loadMovies();
+      showPage("home");
+    }
+  }
+  if (result.error) message.textContent = "Xəta: " + result.error.message;
 }
-function showPreview(title,description){
-document.getElementById("previewTitle").textContent=title;
-document.getElementById("previewText").textContent=description;
-document.getElementById("previewModal").style.display="flex";
+
+async function logout() {
+  await db.auth.signOut();
+  currentUser = null;
+  updateAccount();
+  showPage("home");
 }
-function comingSoon(){alert("Ödəniş sistemi tezliklə aktiv olacaq!")}
-function searchMovies(){
-let value=document.getElementById("search").value.toLowerCase();
-document.querySelectorAll(".movie").forEach(movie=>{
-movie.style.display=movie.innerText.toLowerCase().includes(value)?"block":"none";
+
+async function loadMovies() {
+  const {data,error} = await db.from("movies")
+    .select("*").order("created_at",{ascending:false});
+  if (error) {
+    console.error(error);
+    return;
+  }
+  movies = data || [];
+  renderMovies(movies,"homeMovies");
+  renderMovies(movies,"allMovies");
+  if (isAdmin()) renderAdminMovies();
+}
+
+function renderMovies(list, targetId) {
+  const target = document.getElementById(targetId);
+  if (!list.length) {
+    target.innerHTML = '<p class="muted">Hələ film əlavə edilməyib.</p>';
+    return;
+  }
+  target.innerHTML = list.map(m => `
+    <div class="movie" onclick="openMovie('${m.id}')">
+      <img src="${escapeHtml(m.poster_url)}" alt="${escapeHtml(m.title)}">
+      <div class="movie-info">
+        <h3>${escapeHtml(m.title)}</h3>
+        <p>${escapeHtml(m.genre || "Film")}</p>
+      </div>
+    </div>
+  `).join("");
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function searchMovies() {
+  const q = document.getElementById("searchInput").value.toLowerCase().trim();
+  const found = movies.filter(m =>
+    (m.title || "").toLowerCase().includes(q) ||
+    (m.genre || "").toLowerCase().includes(q) ||
+    (m.description || "").toLowerCase().includes(q)
+  );
+  renderMovies(found,"allMovies");
+  if (!found.length) {
+    document.getElementById("allMovies").innerHTML =
+      '<p class="muted">Film tapılmadı.</p>';
+  }
+}
+
+function openMovie(id) {
+  const movie = movies.find(m => m.id === id);
+  if (!movie) return;
+  document.getElementById("watchTitle").textContent = movie.title;
+  document.getElementById("watchGenre").textContent = movie.genre || "";
+  document.getElementById("watchDescription").textContent = movie.description || "";
+  const video = document.getElementById("watchVideo");
+  video.src = movie.video_url;
+  video.load();
+  showPage("watch");
+}
+
+function renderAdminMovies() {
+  const target = document.getElementById("adminMovies");
+  const own = movies;
+  if (!own.length) {
+    target.innerHTML = '<p class="muted">Hələ film yükləməmisən.</p>';
+    return;
+  }
+  target.innerHTML = own.map(m => `
+    <div class="movie">
+      <img src="${escapeHtml(m.poster_url)}" alt="">
+      <div class="movie-info">
+        <h3>${escapeHtml(m.title)}</h3>
+        <button class="danger" onclick="deleteMovie('${m.id}')">Sil</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+async function uploadMovie() {
+  if (!isAdmin()) {
+    alert("Bu əməliyyat yalnız admin üçündür.");
+    return;
+  }
+
+  const title = document.getElementById("movieTitle").value.trim();
+  const genre = document.getElementById("movieGenre").value.trim();
+  const description = document.getElementById("movieDescription").value.trim();
+  const poster = document.getElementById("posterFile").files[0];
+  const video = document.getElementById("videoFile").files[0];
+  const status = document.getElementById("uploadMessage");
+  const btn = document.getElementById("uploadBtn");
+
+  if (!title || !poster || !video) {
+    status.textContent = "Film adı, poster və video mütləq lazımdır.";
+    return;
+  }
+  if (!poster.type.startsWith("image/") || !video.type.startsWith("video/")) {
+    status.textContent = "Poster şəkil, video isə video faylı olmalıdır.";
+    return;
+  }
+
+  btn.disabled = true;
+  status.textContent = "Fayllar yüklənir. Video böyükdürsə, vaxt apara bilər...";
+
+  const safeName = file => file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const unique = crypto.randomUUID();
+  const posterPath = "posters/" + unique + "-" + safeName(poster);
+  const videoPath = "videos/" + unique + "-" + safeName(video);
+
+  try {
+    const p = await db.storage.from(BUCKET).upload(posterPath,poster);
+    if (p.error) throw p.error;
+
+    const v = await db.storage.from(BUCKET).upload(videoPath,video);
+    if (v.error) throw v.error;
+
+    const posterUrl = db.storage.from(BUCKET).getPublicUrl(posterPath).data.publicUrl;
+    const videoUrl = db.storage.from(BUCKET).getPublicUrl(videoPath).data.publicUrl;
+
+    const inserted = await db.from("movies").insert({
+      title,genre,description,poster_url:posterUrl,video_url:videoUrl
+    });
+
+    if (inserted.error) throw inserted.error;
+
+    status.textContent = "Film uğurla əlavə edildi!";
+    document.getElementById("movieTitle").value = "";
+    document.getElementById("movieGenre").value = "";
+    document.getElementById("movieDescription").value = "";
+    document.getElementById("posterFile").value = "";
+    document.getElementById("videoFile").value = "";
+    await loadMovies();
+  } catch (error) {
+    status.textContent = "Yükləmə xətası: " + error.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function deleteMovie(id) {
+  if (!isAdmin()) return;
+  if (!confirm("Bu filmi silmək istəyirsən?")) return;
+  const {error} = await db.from("movies").delete().eq("id",id);
+  if (error) {
+    alert("Silinmədi: " + error.message);
+    return;
+  }
+  await loadMovies();
+}
+
+db.auth.onAuthStateChange((_event,session) => {
+  currentUser = session?.user || null;
+  updateAccount();
+  if (currentUser) {
+    setTimeout(loadMovies,0);
+  }
 });
-}
-  
-async function updateAccountUI(session) {
-  const actions = document.querySelector(".actions");
-  if (!actions) return;
 
-  if (!session?.user) return;
-  document.getElementById("profilePage").style.display = "block";
-document.getElementById("profileEmail").textContent = session.user.email;
-
-  actions.replaceChildren();
-
-  const profile = document.createElement("span");
-  profile.textContent = "👤 " + session.user.email;
-  profile.style.color = "white";
-  profile.style.padding = "10px";
-
-  const logout = document.createElement("button");
-  logout.textContent = "Çıxış";
-  logout.className = "red";
-
-  logout.onclick = async () => {
-    await client.auth.signOut();
-    location.reload();
-  };
-
-  actions.append(profile, logout);
-}
-
-if (client) {
-  client.auth.onAuthStateChange((event, session) => {
-    updateAccountUI(session);
-  });
-
-  client.auth.getSession().then(({ data }) => {
-    updateAccountUI(data.session);
-  });
-}
-
+(async function init() {
+  const {data} = await db.auth.getSession();
+  currentUser = data.session?.user || null;
+  updateAccount();
+  await loadMovies();
+})();
 </script>
 </body>
 </html>
