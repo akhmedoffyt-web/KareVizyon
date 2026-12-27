@@ -246,6 +246,8 @@ async function updateAccountUI(session) {
   if (!actions) return;
 
   if (!session?.user) return;
+  document.getElementById("profilePage").style.display = "block";
+document.getElementById("profileEmail").textContent = session.user.email;
 
   actions.replaceChildren();
 
