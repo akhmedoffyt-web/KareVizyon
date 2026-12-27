@@ -133,6 +133,9 @@ main{padding:18px 4%}
 }
 </style>
 </head>
+});
+})();
+</script>
   <script>
 (()=>{
 const v=document.getElementById("watchVideo");
@@ -163,9 +166,6 @@ v.addEventListener("playing",()=>{
 });
 v.addEventListener("timeupdate",()=>{
   if(!adIsPlaying&&!target&&Date.now()-last>5000){last=Date.now();saveProgress()}
-});
-})();
-</script>
 <body>
 
 <header>
