@@ -14,6 +14,7 @@ header{background:#080808;padding:17px 5%;display:flex;align-items:center;justif
 nav{display:flex;gap:15px;flex-wrap:wrap}
 button{border:0;border-radius:6px;padding:11px 16px;background:#e50914;color:white;font-weight:bold;cursor:pointer}
 button:hover{background:#bd0812}
+button:disabled{opacity:.5;cursor:not-allowed}
 nav button{background:transparent;padding:8px;color:#ddd}
 nav button:hover{color:white;background:#292929}
 main{padding:25px 5%;min-height:75vh}
@@ -30,7 +31,7 @@ textarea{min-height:85px;resize:vertical}
 .movie-info{padding:11px}
 .movie-info h3{font-size:16px;margin:0 0 7px}
 .movie-info p{font-size:13px;color:#aaa;margin:0}
-.panel{background:#191919;border:1px solid #333;padding:20px;border-radius:10px;max-width:650px;margin:20px auto}
+.panel{background:#191919;border:1px solid #333;padding:20px;border-radius:10px;max-width:750px;margin:20px auto}
 .hidden{display:none!important}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .row>*{flex:1}
@@ -39,6 +40,10 @@ video{width:100%;max-height:65vh;background:#000;border-radius:8px}
 footer{text-align:center;padding:25px;color:#777;background:#080808}
 .small{font-size:13px;color:#aaa}
 .danger{background:#555}
+.episode-list{display:grid;gap:10px;margin-top:15px}
+.episode{background:#252525;padding:14px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.episode button{flex-shrink:0}
+.section-title{margin-top:25px}
 </style>
 </head>
 <body>
@@ -113,8 +118,10 @@ footer{text-align:center;padding:25px;color:#777;background:#080808}
   <section id="adminPage" class="hidden">
     <div class="panel">
       <h1>Admin paneli</h1>
-      <p class="muted">Buradan əlavə etdiyin filmlər bütün istifadəçilərə görünəcək.</p>
-      <label>Film adı</label>
+      <p class="muted">Yeni film əlavə et. Bölümləri isə aşağıdakı hissədən yüklə.</p>
+
+      <h2>Yeni film əlavə et</h2>
+      <label>Film / serial adı</label>
       <input id="movieTitle" placeholder="Məsələn: Film adı">
       <label>Janr</label>
       <input id="movieGenre" placeholder="Dram, komediya...">
@@ -122,11 +129,28 @@ footer{text-align:center;padding:25px;color:#777;background:#080808}
       <textarea id="movieDescription" placeholder="Filmin qısa təsviri"></textarea>
       <label>Poster şəkli</label>
       <input id="posterFile" type="file" accept="image/*">
-      <label>Video faylı</label>
+      <label>Video faylı (tək filmdirsə əlavə et, serialdırsa boş saxlaya bilərsən)</label>
       <input id="videoFile" type="file" accept="video/*">
-      <button id="uploadBtn" onclick="uploadMovie()">Filmi yüklə</button>
-      <div id="uploadMessage"></div>
+      <button id="uploadBtn" onclick="uploadMovie()">Filmi əlavə et</button>
+      <div id="uploadMessage" class="small"></div>
+
+      <hr style="border-color:#333;margin:25px 0">
+
+      <h2>Bölüm əlavə et</h2>
+      <label>Filmi seç</label>
+      <select id="episodeMovie">
+        <option value="">Əvvəlcə film seç</option>
+      </select>
+      <label>Bölüm nömrəsi</label>
+      <input id="episodeNumber" type="number" min="1" step="1" placeholder="Məsələn: 1">
+      <label>Bölümün adı</label>
+      <input id="episodeTitle" placeholder="Məsələn: İlk görüş">
+      <label>Bölümün video faylı</label>
+      <input id="episodeVideo" type="file" accept="video/*">
+      <button id="episodeUploadBtn" onclick="uploadEpisode()">Bölümü əlavə et</button>
+      <div id="episodeMessage" class="small"></div>
     </div>
+
     <h2>Yüklədiyin filmlər</h2>
     <div id="adminMovies" class="grid"></div>
   </section>
@@ -135,9 +159,19 @@ footer{text-align:center;padding:25px;color:#777;background:#080808}
     <button class="danger" onclick="showPage('films')">← Geri</button>
     <div class="panel" style="max-width:900px">
       <h1 id="watchTitle"></h1>
-      <video id="watchVideo" controls playsinline></video>
       <p id="watchGenre" class="muted"></p>
       <p id="watchDescription"></p>
+
+      <div id="singleVideoArea">
+        <video id="watchVideo" controls playsinline></video>
+      </div>
+
+      <div id="episodesArea" class="hidden">
+        <h2 class="section-title">Bölümlər</h2>
+        <p class="muted" id="episodeCount"></p>
+        <div id="episodeList" class="episode-list"></div>
+      </div>
+      <p id="watchMessage" class="muted"></p>
     </div>
   </section>
 </main>
@@ -155,20 +189,24 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let currentUser = null;
 let movies = [];
 let isSignup = false;
+let currentMovie = null;
+let currentEpisodes = [];
 
 function showPage(name) {
   document.querySelectorAll("main section").forEach(s => s.classList.add("hidden"));
   const page = document.getElementById(name + "Page");
   if (page) page.classList.remove("hidden");
-  if (name === "profile" && !currentUser) showPage("auth");
-  if (name === "admin" && !isAdmin()) showPage("home");
+
+  if (name === "profile" && !currentUser) return showPage("auth");
+  if (name === "admin" && !isAdmin()) return showPage("home");
   if (name === "films") renderMovies(movies, "allMovies");
+  if (name === "admin") fillEpisodeMovieSelect();
   window.scrollTo(0,0);
 }
 
 function isAdmin() {
-  return currentUser && currentUser.email &&
-    currentUser.email.toLowerCase() === ADMIN_EMAIL;
+  return !!(currentUser && currentUser.email &&
+    currentUser.email.toLowerCase() === ADMIN_EMAIL);
 }
 
 function updateAccount() {
@@ -262,6 +300,7 @@ async function loadMovies() {
   renderMovies(movies,"homeMovies");
   renderMovies(movies,"allMovies");
   if (isAdmin()) renderAdminMovies();
+  fillEpisodeMovieSelect();
 }
 
 function renderMovies(list, targetId) {
@@ -301,26 +340,111 @@ function searchMovies() {
   }
 }
 
-function openMovie(id) {
+async function openMovie(id) {
   const movie = movies.find(m => m.id === id);
   if (!movie) return;
+
+  currentMovie = movie;
   document.getElementById("watchTitle").textContent = movie.title;
   document.getElementById("watchGenre").textContent = movie.genre || "";
   document.getElementById("watchDescription").textContent = movie.description || "";
+  document.getElementById("watchMessage").textContent = "Bölümlər yoxlanılır...";
+
   const video = document.getElementById("watchVideo");
-  video.src = movie.video_url;
+  video.pause();
+  video.removeAttribute("src");
   video.load();
+
   showPage("watch");
+
+  const {data,error} = await db.from("episodes")
+    .select("*")
+    .eq("movie_id",id)
+    .order("episode_number",{ascending:true});
+
+  if (error) {
+    document.getElementById("watchMessage").textContent =
+      "Bölümlər yüklənmədi: " + error.message;
+    return;
+  }
+
+  currentEpisodes = data || [];
+  const episodesArea = document.getElementById("episodesArea");
+  const singleArea = document.getElementById("singleVideoArea");
+
+  if (currentEpisodes.length > 0) {
+    singleArea.classList.add("hidden");
+    episodesArea.classList.remove("hidden");
+    document.getElementById("episodeCount").textContent =
+      currentEpisodes.length + " bölüm mövcuddur";
+    renderEpisodes();
+    document.getElementById("watchMessage").textContent =
+      "İzləmək üçün istədiyin bölümü seç.";
+  } else {
+    episodesArea.classList.add("hidden");
+    singleArea.classList.remove("hidden");
+    document.getElementById("watchMessage").textContent = "";
+
+    if (movie.video_url) {
+      video.src = movie.video_url;
+      video.load();
+    } else {
+      document.getElementById("watchMessage").textContent =
+        "Bu seriala hələ bölüm əlavə edilməyib.";
+    }
+  }
+}
+
+function renderEpisodes() {
+  const target = document.getElementById("episodeList");
+  target.innerHTML = currentEpisodes.map(ep => `
+    <div class="episode">
+      <div>
+        <strong>${ep.episode_number}. bölüm</strong>
+        <div class="small">${escapeHtml(ep.title || "Bölüm " + ep.episode_number)}</div>
+      </div>
+      <button onclick="playEpisode('${ep.id}')">▶ İzlə</button>
+    </div>
+  `).join("");
+}
+
+function playEpisode(id) {
+  const ep = currentEpisodes.find(e => e.id === id);
+  if (!ep) return;
+
+  const video = document.getElementById("watchVideo");
+  document.getElementById("episodesArea").classList.add("hidden");
+  document.getElementById("singleVideoArea").classList.remove("hidden");
+  document.getElementById("watchTitle").textContent =
+    currentMovie.title + " — " + ep.episode_number + ". bölüm";
+  document.getElementById("watchMessage").textContent =
+    "Bölüm: " + (ep.title || ep.episode_number);
+
+  video.src = ep.video_url;
+  video.load();
+  video.play().catch(() => {});
+}
+
+function fillEpisodeMovieSelect() {
+  const select = document.getElementById("episodeMovie");
+  if (!select) return;
+  const previous = select.value;
+
+  select.innerHTML = '<option value="">Film seç</option>' +
+    movies.map(m =>
+      `<option value="${m.id}">${escapeHtml(m.title)}</option>`
+    ).join("");
+
+  if (movies.some(m => m.id === previous)) select.value = previous;
 }
 
 function renderAdminMovies() {
   const target = document.getElementById("adminMovies");
-  const own = movies;
-  if (!own.length) {
+  if (!movies.length) {
     target.innerHTML = '<p class="muted">Hələ film yükləməmisən.</p>';
     return;
   }
-  target.innerHTML = own.map(m => `
+  target.innerHTML = movies.map(m => `
     <div class="movie">
       <img src="${escapeHtml(m.poster_url)}" alt="">
       <div class="movie-info">
@@ -332,10 +456,7 @@ function renderAdminMovies() {
 }
 
 async function uploadMovie() {
-  if (!isAdmin()) {
-    alert("Bu əməliyyat yalnız admin üçündür.");
-    return;
-  }
+  if (!isAdmin()) return;
 
   const title = document.getElementById("movieTitle").value.trim();
   const genre = document.getElementById("movieGenre").value.trim();
@@ -345,32 +466,38 @@ async function uploadMovie() {
   const status = document.getElementById("uploadMessage");
   const btn = document.getElementById("uploadBtn");
 
-  if (!title || !poster || !video) {
-    status.textContent = "Film adı, poster və video mütləq lazımdır.";
+  if (!title || !poster) {
+    status.textContent = "Film adı və poster mütləq lazımdır.";
     return;
   }
-  if (!poster.type.startsWith("image/") || !video.type.startsWith("video/")) {
+  if (!poster.type.startsWith("image/") ||
+      (video && !video.type.startsWith("video/"))) {
     status.textContent = "Poster şəkil, video isə video faylı olmalıdır.";
     return;
   }
 
   btn.disabled = true;
-  status.textContent = "Fayllar yüklənir. Video böyükdürsə, vaxt apara bilər...";
+  status.textContent = "Film əlavə olunur...";
 
   const safeName = file => file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
   const unique = crypto.randomUUID();
-  const posterPath = "posters/" + unique + "-" + safeName(poster);
-  const videoPath = "videos/" + unique + "-" + safeName(video);
 
   try {
+    const posterPath = "posters/" + unique + "-" + safeName(poster);
     const p = await db.storage.from(BUCKET).upload(posterPath,poster);
     if (p.error) throw p.error;
 
-    const v = await db.storage.from(BUCKET).upload(videoPath,video);
-    if (v.error) throw v.error;
+    let videoUrl = null;
+
+    if (video) {
+      status.textContent = "Film videosu yüklənir...";
+      const videoPath = "videos/" + unique + "-" + safeName(video);
+      const v = await db.storage.from(BUCKET).upload(videoPath,video);
+      if (v.error) throw v.error;
+      videoUrl = db.storage.from(BUCKET).getPublicUrl(videoPath).data.publicUrl;
+    }
 
     const posterUrl = db.storage.from(BUCKET).getPublicUrl(posterPath).data.publicUrl;
-    const videoUrl = db.storage.from(BUCKET).getPublicUrl(videoPath).data.publicUrl;
 
     const inserted = await db.from("movies").insert({
       title,genre,description,poster_url:posterUrl,video_url:videoUrl
@@ -392,9 +519,61 @@ async function uploadMovie() {
   }
 }
 
+async function uploadEpisode() {
+  if (!isAdmin()) return;
+
+  const movieId = document.getElementById("episodeMovie").value;
+  const number = Number(document.getElementById("episodeNumber").value);
+  const title = document.getElementById("episodeTitle").value.trim();
+  const video = document.getElementById("episodeVideo").files[0];
+  const status = document.getElementById("episodeMessage");
+  const btn = document.getElementById("episodeUploadBtn");
+
+  if (!movieId || !number || number < 1 || !Number.isInteger(number) || !video) {
+    status.textContent = "Film, düzgün bölüm nömrəsi və video seç.";
+    return;
+  }
+  if (!video.type.startsWith("video/")) {
+    status.textContent = "Video faylı seçməlisən.";
+    return;
+  }
+
+  btn.disabled = true;
+  status.textContent = "Bölüm yüklənir...";
+
+  try {
+    const safeName = video.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+    const path = "episodes/" + crypto.randomUUID() + "-" + safeName;
+
+    const uploaded = await db.storage.from(BUCKET).upload(path,video);
+    if (uploaded.error) throw uploaded.error;
+
+    const videoUrl = db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+
+    const inserted = await db.from("episodes").insert({
+      movie_id:movieId,
+      episode_number:number,
+      title:title || "Bölüm " + number,
+      video_url:videoUrl
+    });
+
+    if (inserted.error) throw inserted.error;
+
+    status.textContent = "Bölüm uğurla əlavə edildi!";
+    document.getElementById("episodeNumber").value = "";
+    document.getElementById("episodeTitle").value = "";
+    document.getElementById("episodeVideo").value = "";
+  } catch (error) {
+    status.textContent = "Xəta: " + error.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
 async function deleteMovie(id) {
   if (!isAdmin()) return;
-  if (!confirm("Bu filmi silmək istəyirsən?")) return;
+  if (!confirm("Bu filmi və ona aid bölümləri silmək istəyirsən?")) return;
+
   const {error} = await db.from("movies").delete().eq("id",id);
   if (error) {
     alert("Silinmədi: " + error.message);
@@ -406,9 +585,7 @@ async function deleteMovie(id) {
 db.auth.onAuthStateChange((_event,session) => {
   currentUser = session?.user || null;
   updateAccount();
-  if (currentUser) {
-    setTimeout(loadMovies,0);
-  }
+  if (currentUser) setTimeout(loadMovies,0);
 });
 
 (async function init() {
