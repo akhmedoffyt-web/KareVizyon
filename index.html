@@ -10,23 +10,9 @@
 body.light{--bg:#f3f3f3;--header:#fff;--card:#fff;--panel:#fff;--text:#171717;--muted:#666;--border:#ddd;--input:#f5f5f5}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;transition:background .2s,color .2s}
-header{background:var(--header);padding:15px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--border)}
+header{background:var(--header);padding:12px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap;position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border)}
 .logo{font-size:27px;font-weight:bold;color:var(--red);cursor:pointer;flex-shrink:0}
-nav,.header-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-nav{gap:7px}
-nav button{
-background:var(--card);
-color:var(--text);
-border:1px solid var(--border);
-border-radius:8px;
-padding:10px 13px;
-font-size:13px;
-font-weight:bold;
-white-space:nowrap;
-transition:.2s;
-}
-nav button:hover{background:var(--panel);border-color:var(--red);filter:none}
-.header-tools{min-width:0;flex-wrap:nowrap;justify-content:flex-end;gap:8px}
+.header-tools{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-shrink:0}
 button{border:0;border-radius:6px;padding:11px 15px;background:var(--red);color:white;font-weight:bold;cursor:pointer}
 button:hover{filter:brightness(.85)}
 button:disabled{opacity:.5;cursor:not-allowed}
@@ -37,16 +23,17 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .icon-btn:hover{background:var(--card);border-color:var(--border);filter:none}
 .icon-btn svg{width:21px;height:21px;display:block}
 .lang-wrap{position:relative;flex:0 0 40px}
-#loginBtn,#profileBtn,#adminBtn,#logoutBtn{height:40px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0}
-#loginBtn{width:82px}
-#profileBtn{width:112px}
-#adminBtn{width:132px}
-#logoutBtn{width:82px}
 .lang-menu{position:fixed;left:12px;top:70px;width:215px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 90px);overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:6px;box-shadow:0 12px 35px #0005;z-index:99999;transform-origin:top left;animation:menuOpen .16s ease-out}
 @keyframes menuOpen{from{opacity:0;transform:translateY(-5px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 .lang-menu button{width:100%;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;white-space:normal;overflow-wrap:anywhere;background:transparent;color:var(--text);padding:12px;border-radius:7px;font-size:14px;font-weight:normal}
 .lang-menu button:hover,.lang-menu button.selected{background:var(--card);color:var(--red);filter:none}
 .lang-menu .lang-check{font-size:14px;color:var(--red);flex-shrink:0}
+.main-menu{position:fixed;right:4%;top:68px;width:245px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 85px);overflow-y:auto;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:8px;box-shadow:0 14px 40px #0006;z-index:99998;animation:menuOpen .16s ease-out}
+.main-menu button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:transparent;color:var(--text);padding:13px 12px;border-radius:8px;font-size:14px;font-weight:600}
+.main-menu button:hover{background:var(--card);color:var(--red);filter:none}
+.main-menu button .menu-icon{width:23px;text-align:center;font-size:18px;flex-shrink:0}
+.main-menu .menu-divider{height:1px;background:var(--border);margin:6px 2px}
+.main-menu .menu-logout{color:#ff7777}
 .hidden{display:none!important}
 main{padding:25px 5%;min-height:75vh}
 h1,h2{margin-top:10px}
@@ -57,11 +44,11 @@ input,textarea,select{width:100%;padding:13px;margin:7px 0 13px;background:var(-
 input[type=file]{padding:9px}
 textarea{min-height:85px;resize:vertical}
 .search{max-width:500px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:17px}
-.movie{background:var(--card);border-radius:9px;overflow:hidden;border:1px solid var(--border);position:relative}
-.movie img{width:100%;height:220px;object-fit:cover;background:#292929;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.movie{background:var(--card);border-radius:9px;overflow:hidden;border:1px solid var(--border);position:relative;min-width:0}
+.movie img{width:100%;height:260px;object-fit:cover;background:#292929;cursor:pointer}
 .movie-info{padding:11px}
-.movie-info h3{font-size:16px;margin:0 0 7px;cursor:pointer}
+.movie-info h3{font-size:16px;margin:0 0 7px;cursor:pointer;overflow-wrap:anywhere}
 .movie-info p{font-size:13px;color:var(--muted);margin:0 0 8px}
 .panel{background:var(--panel);border:1px solid var(--border);padding:20px;border-radius:10px;max-width:1000px;margin:20px auto}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -114,47 +101,35 @@ footer{text-align:center;padding:25px;color:var(--muted);background:var(--header
 #profilePage .panel>p strong,#profilePage .panel>p span{overflow-wrap:anywhere}
 #profileContinue{width:100%;min-width:0}
 #profileContinue .movie{min-width:0}
-.header-tools>*{flex-shrink:0}
-.header-tools>button:not(.icon-btn){white-space:nowrap}
-@media(max-width:850px){
-header{justify-content:center}
-.logo{margin-right:auto}
-nav{order:3;width:100%;justify-content:center}
-.header-tools{margin-left:auto}
-}
 @media(max-width:650px){
-header{padding:12px 3%;gap:8px;display:grid;grid-template-columns:1fr}
-.logo{font-size:23px;grid-row:1}
-.header-tools{grid-row:2;width:100%;max-width:100%;justify-content:center;gap:7px;flex-wrap:nowrap}
-nav{grid-row:3;width:100%;justify-content:center;gap:5px;flex-wrap:wrap}
-nav button{padding:8px 9px;font-size:11px}
-main{padding:18px 4%}
-.hero h1{font-size:26px}
-.movie img{height:190px}
+header{padding:11px 3%;gap:8px}
+.logo{font-size:23px}
+.header-tools{gap:6px}
 .icon-btn{width:36px;height:36px;flex-basis:36px}
 .lang-wrap{flex-basis:36px}
-#loginBtn{width:76px}
-#profileBtn{width:104px}
-#adminBtn{width:120px}
-#logoutBtn{width:76px}
+.main-menu{right:3%;top:61px}
+main{padding:18px 4%}
+.hero h1{font-size:26px}
+.movie img{height:210px}
 .lang-menu{width:215px;max-width:calc(100vw - 24px)}
-}
-@media(max-width:450px){
-.header-tools{gap:5px}
-.icon-btn{width:34px;height:34px;flex-basis:34px}
-.lang-wrap{flex-basis:34px}
-#loginBtn{width:68px;font-size:12px}
-#profileBtn{width:91px;font-size:12px}
-#adminBtn{width:105px;font-size:11px}
-#logoutBtn{width:65px;font-size:12px}
-nav{gap:4px}
-nav button{padding:7px 8px;font-size:10px}
-.episode-navigation{gap:5px}
-.episode-nav-btn{padding:10px 5px;font-size:11px;gap:4px}
 .admin-dashboard{grid-template-columns:1fr 1fr}
 .admin-card{padding:14px;min-height:130px}
 .panel{padding:14px}
 .admin-view{padding:13px}
+}
+@media(max-width:390px){
+.logo{font-size:21px}
+.header-tools{gap:4px}
+.icon-btn{width:34px;height:34px;flex-basis:34px}
+.lang-wrap{flex-basis:34px}
+.grid{gap:10px}
+.movie img{height:175px}
+.movie-info{padding:8px}
+.movie-info h3{font-size:14px}
+.movie-info p{font-size:12px}
+.episode-navigation{gap:5px}
+.episode-nav-btn{padding:10px 5px;font-size:11px;gap:4px}
+.admin-dashboard{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
@@ -162,13 +137,7 @@ nav button{padding:7px 8px;font-size:10px}
 
 <header>
 <div class="logo" onclick="showPage('home')">KareVizyon</div>
-<nav>
-<button onclick="showPage('home')" data-i18n="home">Ana səhifə</button>
-<button onclick="showPage('films')" data-i18n="films">Filmlər</button>
-<button onclick="showPage('favorites')">♥ Sevimlilər</button>
-<button onclick="showPage('profile')" data-i18n="profile">Profilim</button>
-<button onclick="showPage('history')">İzləmə tarixçəsi</button>
-</nav>
+
 <div class="header-tools">
 <div class="lang-wrap" id="langWrap">
 <button class="icon-btn" onclick="toggleLangMenu(event)" title="Dil seçimi" aria-label="Dil seçimi" aria-expanded="false" id="langBtn">
@@ -180,13 +149,27 @@ nav button{padding:7px 8px;font-size:10px}
 <button data-lang="en" onclick="setLanguage('en',event)"><span>English</span><span class="lang-check"></span></button>
 </div>
 </div>
+
 <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" title="Görünüş" aria-label="Görünüş"></button>
-<button id="loginBtn" onclick="showPage('auth')" data-i18n="login">Giriş</button>
-<button id="profileBtn" class="hidden secondary" onclick="showPage('profile')" data-i18n="profile">Profilim</button>
-<button id="adminBtn" class="hidden" onclick="showPage('admin')" data-i18n="admin">Admin paneli</button>
-<button id="logoutBtn" class="hidden danger" onclick="logout()" data-i18n="logout">Çıxış</button>
+
+<button class="icon-btn" id="menuBtn" onclick="toggleMainMenu(event)" title="Menyu" aria-label="Menyu" aria-expanded="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</button>
 </div>
 </header>
+
+<div id="mainMenu" class="main-menu hidden">
+<button onclick="menuNavigate('home')"><span class="menu-icon">⌂</span>Ana səhifə</button>
+<button onclick="menuNavigate('films')"><span class="menu-icon">🎬</span>Filmlər</button>
+<button onclick="menuNavigate('favorites')"><span class="menu-icon">♥</span>Sevimlilər</button>
+<button id="menuProfileBtn" onclick="menuNavigate('profile')"><span class="menu-icon">👤</span>Profilim</button>
+<button onclick="menuNavigate('history')"><span class="menu-icon">◷</span>Tarixçə</button>
+<div id="menuAdminDivider" class="menu-divider hidden"></div>
+<button id="menuAdminBtn" class="hidden" onclick="menuNavigate('admin')"><span class="menu-icon">⚙</span>Admin paneli</button>
+<div class="menu-divider"></div>
+<button id="menuLoginBtn" onclick="menuNavigate('auth')"><span class="menu-icon">↪</span>Giriş / Qeydiyyat</button>
+<button id="menuLogoutBtn" class="menu-logout hidden" onclick="logout()"><span class="menu-icon">⇥</span>Çıxış</button>
+</div>
 
 <main>
 <section id="homePage">
@@ -401,6 +384,31 @@ btn.title=light?"Gecə rejimi":"Gündüz rejimi";
 btn.setAttribute("aria-label",btn.title);
 }
 
+function toggleMainMenu(event){
+if(event)event.stopPropagation();
+const menu=document.getElementById("mainMenu"),btn=document.getElementById("menuBtn");
+const opening=menu.classList.contains("hidden");
+menu.classList.toggle("hidden");
+btn.setAttribute("aria-expanded",opening?"true":"false");
+}
+
+function closeMainMenu(){
+document.getElementById("mainMenu").classList.add("hidden");
+document.getElementById("menuBtn").setAttribute("aria-expanded","false");
+}
+
+function menuNavigate(page){
+closeMainMenu();
+showPage(page);
+}
+
+document.addEventListener("click",event=>{
+if(!document.getElementById("mainMenu").contains(event.target)&&!document.getElementById("menuBtn").contains(event.target))closeMainMenu();
+});
+document.addEventListener("keydown",event=>{
+if(event.key==="Escape"){closeMainMenu();closeLangMenu()}
+});
+
 function positionLangMenu(){
 const menu=document.getElementById("langMenu");
 const btn=document.getElementById("langBtn");
@@ -445,7 +453,6 @@ document.getElementById("langBtn").setAttribute("aria-expanded","false");
 window.addEventListener("resize",positionLangMenu);
 window.addEventListener("scroll",positionLangMenu,true);
 document.addEventListener("click",event=>{if(!document.getElementById("langWrap").contains(event.target))closeLangMenu()});
-document.addEventListener("keydown",event=>{if(event.key==="Escape")closeLangMenu()});
 
 function applyLanguage(){
 document.querySelectorAll("[data-i18n]").forEach(el=>{
@@ -527,10 +534,11 @@ document.querySelectorAll(".admin-view").forEach(v=>v.classList.add("hidden"));
 
 function updateAccount(){
 const logged=!!currentUser;
-document.getElementById("loginBtn").classList.toggle("hidden",logged);
-document.getElementById("profileBtn").classList.toggle("hidden",!logged);
-document.getElementById("logoutBtn").classList.toggle("hidden",!logged);
-document.getElementById("adminBtn").classList.toggle("hidden",!isAdmin());
+document.getElementById("menuLoginBtn").classList.toggle("hidden",logged);
+document.getElementById("menuLogoutBtn").classList.toggle("hidden",!logged);
+document.getElementById("menuProfileBtn").classList.toggle("hidden",!logged);
+document.getElementById("menuAdminBtn").classList.toggle("hidden",!isAdmin());
+document.getElementById("menuAdminDivider").classList.toggle("hidden",!isAdmin());
 if(logged){
 const name=currentUser.user_metadata?.username||currentUser.email.split("@")[0];
 document.getElementById("welcome").textContent="Salam, "+name+"!";
@@ -884,7 +892,6 @@ return;
 await playNextEpisodeAfterEnd();
 });
 
-/* Səhifə bağlananda və ya başqa tətbiqə keçəndə videonu dayandır */
 window.addEventListener("pagehide",()=>{
 const watchPage=document.getElementById("watchPage");
 if(!watchPage.classList.contains("hidden"))stopWatchPlayback(true);
