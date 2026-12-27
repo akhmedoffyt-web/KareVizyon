@@ -56,9 +56,53 @@ footer{text-align:center;padding:25px;color:var(--muted);background:var(--header
 .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
 .stat{background:var(--card);border:1px solid var(--border);padding:17px;border-radius:9px}
 .stat strong{font-size:25px;display:block;color:var(--red);margin-top:8px}
-.ad-banner{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;margin:15px 0;display:flex;gap:15px;align-items:center;flex-wrap:wrap}
-.ad-banner img,.ad-banner video{width:150px;max-height:100px;object-fit:cover;border-radius:6px}
-.ad-banner a{color:var(--red);font-weight:bold}
+
+/* REKLAM DİZAYNI VƏ KLIK */
+.ad-banner{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:10px;
+padding:12px;
+margin:15px 0;
+display:flex;
+gap:15px;
+align-items:center;
+flex-wrap:wrap;
+}
+.ad-banner img,.ad-banner video{
+width:150px;
+max-height:100px;
+object-fit:cover;
+border-radius:6px;
+}
+.ad-banner a{
+color:var(--red);
+font-weight:bold;
+}
+.ad-click-area{
+color:var(--text)!important;
+text-decoration:none!important;
+cursor:pointer;
+transition:opacity .2s,border-color .2s;
+}
+.ad-click-area:hover{
+opacity:.88;
+border-color:var(--red);
+}
+.ad-click-area strong{
+color:var(--text);
+}
+.ad-link{
+display:inline-block;
+margin-top:8px;
+padding:9px 13px;
+background:var(--red);
+color:white!important;
+text-decoration:none;
+border-radius:6px;
+font-size:13px;
+}
+.ad-link:hover{filter:brightness(.85)}
 .review{background:var(--card);border:1px solid var(--border);padding:13px;border-radius:8px;margin:10px 0}
 .stars{color:#ffbd21;font-size:19px}
 .progress-track{height:5px;background:#555;border-radius:5px;margin-top:8px;overflow:hidden}
@@ -769,7 +813,7 @@ async function addAd(){
 if(!isAdmin())return;
 const title=document.getElementById("adTitle").value.trim(),type=document.getElementById("adMediaType").value,imageInput=document.getElementById("adImage").value.trim(),link=document.getElementById("adLink").value.trim(),placement=document.getElementById("adPlacement").value,start=document.getElementById("adStart").value,end=document.getElementById("adEnd").value,file=document.getElementById("adFile").files[0],videoFile=document.getElementById("adVideoFile").files[0],midroll=Number(document.getElementById("adMidroll").value)||null,skip=Math.max(0,Number(document.getElementById("adSkip").value??5)),movieId=document.getElementById("adTargetMovie").value||null,episodeId=document.getElementById("adTargetEpisode").value||null,status=document.getElementById("adMessage");
 if(!title){status.textContent="Reklamın adını yaz.";return}
-if(link&&!safeUrl(link)){status.textContent="Reklam linki düzgün deyil.";return}
+if(link&&!safeUrl(link)){status.textContent="Reklam linki düzgün deyil. https:// ilə başlayan link daxil et.";return}
 if(start&&end&&start>end){status.textContent="Tarixləri yoxla.";return}
 if(type==="video"&&!videoFile){status.textContent="Video reklam faylını seç.";return}
 if(type==="image"&&!file&&!safeUrl(imageInput)){status.textContent="Şəkil faylı və ya düzgün şəkil linki əlavə et.";return}
@@ -782,7 +826,7 @@ try{
 let imageUrl=imageInput||null,videoUrl=null;const unique=crypto.randomUUID();
 if(file){const path="ads/"+unique+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_"),up=await db.storage.from(BUCKET).upload(path,file);if(up.error)throw up.error;imageUrl=db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl}
 if(videoFile){const path="ads/videos/"+unique+"-"+videoFile.name.replace(/[^a-zA-Z0-9._-]/g,"_"),up=await db.storage.from(BUCKET).upload(path,videoFile);if(up.error)throw up.error;videoUrl=db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl}
-const values={title,image_url:imageUrl,video_url:videoUrl,media_type:type,target_url:link||null,placement,midroll_seconds:placement==="midroll"?midroll:null,skip_after_seconds:skip,active:false,starts_at:start?new Date(start+"T00:00:00").toISOString():null,ends_at:end?new Date(end+"T23:59:59").toISOString():null,movie_id:["preroll","midroll","postroll"].includes(placement)?movieId:null,episode_id:["preroll","midroll","postroll"].includes(placement)?episodeId:null};
+const values={title,image_url:imageUrl,video_url:videoUrl,media_type:type,target_url:link?safeUrl(link):null,placement,midroll_seconds:placement==="midroll"?midroll:null,skip_after_seconds:skip,active:false,starts_at:start?new Date(start+"T00:00:00").toISOString():null,ends_at:end?new Date(end+"T23:59:59").toISOString():null,movie_id:["preroll","midroll","postroll"].includes(placement)?movieId:null,episode_id:["preroll","midroll","postroll"].includes(placement)?episodeId:null};
 const {error}=await db.from("ads").insert(values);if(error)throw error;
 status.textContent=t("adSaved");
 ["adTitle","adImage","adLink","adStart","adEnd","adMidroll","adFile","adVideoFile"].forEach(id=>document.getElementById(id).value="");
@@ -798,17 +842,79 @@ if(error){console.warn("Reklamlar:",error.message);return}
 const now=Date.now();currentAds=(data||[]).filter(a=>(!a.starts_at||new Date(a.starts_at).getTime()<=now)&&(!a.ends_at||new Date(a.ends_at).getTime()>=now));
 renderAds("banner","homeAds");renderAds("films","filmsAds");
 }
+
+/* DÜZƏLDİLMİŞ REKLAM GÖSTƏRİLMƏSİ */
 function renderAds(placement,targetId){
-const ads=currentAds.filter(a=>a.placement===placement),target=document.getElementById(targetId);if(!target)return;
+const ads=currentAds.filter(a=>a.placement===placement);
+const target=document.getElementById(targetId);
+if(!target)return;
+
 target.innerHTML=ads.map(a=>{
-trackAdImpression(a.id);const img=safeUrl(a.image_url),video=safeUrl(a.video_url),link=safeUrl(a.target_url);let media="";
-if(a.media_type==="video"&&video)media=`<video src="${escapeHtml(video)}" controls muted playsinline></video>`;
-else if(img)media=`<img src="${escapeHtml(img)}" alt="${escapeHtml(a.title)}">`;
-return `<div class="ad-banner"><span class="badge">${t("adLabel")}</span>${media}<div><strong>${escapeHtml(a.title)}</strong>${link?`<p><a href="${escapeHtml(link)}" target="_blank" rel="noopener" onclick="adClick('${a.id}')">Reklam haqqında ətraflı</a></p>`:""}</div></div>`;
+trackAdImpression(a.id);
+
+const img=safeUrl(a.image_url);
+const video=safeUrl(a.video_url);
+const link=safeUrl(a.target_url);
+const badge=`<span class="badge">${t("adLabel")}</span>`;
+
+if(a.media_type==="video"&&video){
+const media=`<video src="${escapeHtml(video)}" controls muted playsinline></video>`;
+const linkButton=link
+?`<a class="ad-link" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" onclick="adClick('${escapeHtml(a.id)}')">Reklam linkinə keç →</a>`
+:"";
+
+return `
+<div class="ad-banner">
+${badge}
+${media}
+<div>
+<strong>${escapeHtml(a.title)}</strong>
+${linkButton}
+</div>
+</div>`;
+}
+
+if(img&&link){
+return `
+<a class="ad-banner ad-click-area"
+href="${escapeHtml(link)}"
+target="_blank"
+rel="noopener noreferrer"
+onclick="adClick('${escapeHtml(a.id)}')">
+${badge}
+<img src="${escapeHtml(img)}" alt="${escapeHtml(a.title)}">
+<div>
+<strong>${escapeHtml(a.title)}</strong>
+<p class="small">Ətraflı məlumat üçün kliklə</p>
+</div>
+</a>`;
+}
+
+if(img){
+return `
+<div class="ad-banner">
+${badge}
+<img src="${escapeHtml(img)}" alt="${escapeHtml(a.title)}">
+<div><strong>${escapeHtml(a.title)}</strong></div>
+</div>`;
+}
+
+return `
+<div class="ad-banner">
+${badge}
+<div><strong>${escapeHtml(a.title)}</strong></div>
+</div>`;
 }).join("");
 }
-async function trackAdImpression(id){try{await db.rpc("karevizyon_ad_event",{p_id:id,p_kind:"impression"})}catch(e){console.warn(e)}}
-async function adClick(id){try{await db.rpc("karevizyon_ad_event",{p_id:id,p_kind:"click"})}catch(e){console.warn(e)}}
+
+async function trackAdImpression(id){
+try{await db.rpc("karevizyon_ad_event",{p_id:id,p_kind:"impression"})}
+catch(e){console.warn(e)}
+}
+async function adClick(id){
+try{await db.rpc("karevizyon_ad_event",{p_id:id,p_kind:"click"})}
+catch(e){console.warn(e)}
+}
 async function loadAdminAds(){
 if(!isAdmin())return;
 const {data,error}=await db.from("ads").select("*").order("created_at",{ascending:false});
