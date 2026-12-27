@@ -11,9 +11,14 @@ body.light{--bg:#f3f3f3;--header:#fff;--card:#fff;--panel:#fff;--text:#171717;--
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;transition:background .2s,color .2s}
 header{background:var(--header);padding:15px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--border)}
-.logo{font-size:27px;font-weight:bold;color:var(--red);cursor:pointer}
+.logo{font-size:27px;font-weight:bold;color:var(--red);cursor:pointer;flex-shrink:0}
 nav,.header-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.header-tools{min-width:0}
+.header-tools{
+min-width:0;
+flex-wrap:nowrap;
+justify-content:flex-end;
+gap:8px;
+}
 button{border:0;border-radius:6px;padding:11px 15px;background:var(--red);color:white;font-weight:bold;cursor:pointer}
 button:hover{filter:brightness(.85)}
 button:disabled{opacity:.5;cursor:not-allowed}
@@ -34,13 +39,30 @@ align-items:center;
 justify-content:center;
 border-radius:9px;
 transition:background .2s,border-color .2s;
-flex-shrink:0;
+flex:0 0 40px;
 }
 .icon-btn:hover{background:var(--card);border-color:var(--border);filter:none}
 .icon-btn svg{width:21px;height:21px;display:block}
-.lang-wrap{position:relative;flex-shrink:0}
+.lang-wrap{position:relative;flex:0 0 40px}
 
-/* DİL MENYUSU — ekran sərhədlərindən kənara çıxmır */
+/* Hesab düymələrinin sabit ölçüləri */
+#loginBtn,#profileBtn,#adminBtn,#logoutBtn{
+height:40px;
+padding:0 10px;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+white-space:nowrap;
+overflow:hidden;
+text-overflow:ellipsis;
+flex-shrink:0;
+}
+#loginBtn{width:82px}
+#profileBtn{width:112px}
+#adminBtn{width:132px}
+#logoutBtn{width:82px}
+
+/* DİL MENYUSU */
 .lang-menu{
 position:fixed;
 left:12px;
@@ -150,19 +172,83 @@ footer{text-align:center;padding:25px;color:var(--muted);background:var(--header
 .admin-section{border:1px solid var(--border);border-radius:9px;padding:16px;margin:18px 0;background:var(--card)}
 .video-info{background:var(--card);padding:12px;border-radius:8px;margin:10px 0}
 
+/* Profil sahəsinin sabit düzülüşü */
+#profilePage .panel{
+width:100%;
+}
+#profilePage .panel>p{
+display:flex;
+align-items:center;
+flex-wrap:wrap;
+gap:6px;
+min-width:0;
+}
+#profilePage .panel>p strong,
+#profilePage .panel>p span{
+overflow-wrap:anywhere;
+}
+#profileContinue{
+width:100%;
+min-width:0;
+}
+#profileContinue .movie{
+min-width:0;
+}
+
+/* Hesab düymələri tərcümə zamanı eyni mövqedə qalır */
+.header-tools>*{
+flex-shrink:0;
+}
+.header-tools>button:not(.icon-btn){
+white-space:nowrap;
+}
+
+/* Mobil görünüş */
 @media(max-width:650px){
-header{padding:12px 3%;gap:8px}
-.logo{font-size:23px}
-nav{order:3;width:100%;justify-content:center}
+header{
+padding:12px 3%;
+gap:8px;
+display:grid;
+grid-template-columns:1fr;
+}
+.logo{
+font-size:23px;
+grid-row:1;
+}
+.header-tools{
+grid-row:2;
+width:100%;
+max-width:100%;
+justify-content:center;
+gap:7px;
+flex-wrap:nowrap;
+}
+nav{
+grid-row:3;
+width:100%;
+justify-content:center;
+gap:5px;
+}
 nav button{padding:7px}
 main{padding:18px 4%}
 .hero h1{font-size:26px}
 .movie img{height:190px}
-.header-tools{gap:4px;max-width:100%;justify-content:flex-end}
-.icon-btn{width:36px;height:36px}
+.icon-btn{width:36px;height:36px;flex-basis:36px}
+.lang-wrap{flex-basis:36px}
+#loginBtn{width:76px}
+#profileBtn{width:104px}
+#adminBtn{width:120px}
+#logoutBtn{width:76px}
 .lang-menu{width:215px;max-width:calc(100vw - 24px)}
 }
 @media(max-width:450px){
+.header-tools{gap:5px}
+.icon-btn{width:34px;height:34px;flex-basis:34px}
+.lang-wrap{flex-basis:34px}
+#loginBtn{width:68px;font-size:12px}
+#profileBtn{width:91px;font-size:12px}
+#adminBtn{width:105px;font-size:11px}
+#logoutBtn{width:65px;font-size:12px}
 .episode-navigation{gap:5px}
 .episode-nav-btn{padding:10px 5px;font-size:11px;gap:4px}
 .admin-dashboard{grid-template-columns:1fr 1fr}
@@ -408,7 +494,6 @@ en:{home:"Home",films:"Films",login:"Login",profile:"My profile",admin:"Admin pa
 
 function t(k){return words[language]?.[k]||words.az[k]||k}
 
-/* Rəsmi görünüş ikonları */
 function updateThemeIcon(){
 const light=document.body.classList.contains("light");
 const btn=document.getElementById("themeBtn");
@@ -419,27 +504,20 @@ btn.title=light?"Gecə rejimi":"Gündüz rejimi";
 btn.setAttribute("aria-label",btn.title);
 }
 
-/* DİL MENYUSUNUN EKRANA GÖRƏ YERLƏŞDİRİLMƏSİ */
 function positionLangMenu(){
 const menu=document.getElementById("langMenu");
 const btn=document.getElementById("langBtn");
 if(menu.classList.contains("hidden"))return;
-
 const rect=btn.getBoundingClientRect();
 const margin=12;
 const menuWidth=Math.min(215,window.innerWidth-margin*2);
 menu.style.width=menuWidth+"px";
-
 const menuHeight=menu.offsetHeight;
 let left=rect.right-menuWidth;
 left=Math.max(margin,Math.min(left,window.innerWidth-menuWidth-margin));
-
 let top=rect.bottom+8;
-if(top+menuHeight>window.innerHeight-margin){
-top=rect.top-menuHeight-8;
-}
+if(top+menuHeight>window.innerHeight-margin)top=rect.top-menuHeight-8;
 top=Math.max(margin,Math.min(top,window.innerHeight-menuHeight-margin));
-
 menu.style.left=left+"px";
 menu.style.top=top+"px";
 }
@@ -463,14 +541,11 @@ event.stopPropagation();
 const menu=document.getElementById("langMenu");
 const btn=document.getElementById("langBtn");
 const opening=menu.classList.contains("hidden");
-
 if(opening){
 menu.classList.remove("hidden");
 btn.setAttribute("aria-expanded","true");
 requestAnimationFrame(positionLangMenu);
-}else{
-closeLangMenu();
-}
+}else closeLangMenu();
 }
 
 function closeLangMenu(){
@@ -485,7 +560,6 @@ document.addEventListener("click",event=>{
 const wrap=document.getElementById("langWrap");
 if(!wrap.contains(event.target))closeLangMenu();
 });
-
 document.addEventListener("keydown",event=>{
 if(event.key==="Escape")closeLangMenu();
 });
@@ -496,7 +570,9 @@ if(words[language][el.dataset.i18n])el.textContent=t(el.dataset.i18n);
 });
 const s=document.getElementById("searchInput");
 if(s)s.placeholder=t("search");
-document.getElementById("switchText").innerHTML=isSignup?`Hesabın var? <a href="#" onclick="toggleAuth();return false" style="color:var(--red)">Daxil ol</a>`:`Hesabın yoxdur? <a href="#" onclick="toggleAuth();return false" style="color:var(--red)">Qeydiyyat</a>`;
+document.getElementById("switchText").innerHTML=isSignup
+?`Hesabın var? <a href="#" onclick="toggleAuth();return false" style="color:var(--red)">Daxil ol</a>`
+:`Hesabın yoxdur? <a href="#" onclick="toggleAuth();return false" style="color:var(--red)">Qeydiyyat</a>`;
 renderMovies(movies,"homeMovies");
 renderFavorites();
 renderContinue();
@@ -509,7 +585,6 @@ const light=document.body.classList.contains("light");
 localStorage.setItem("karevizyon_theme",light?"light":"dark");
 updateThemeIcon();
 }
-
 function loadTheme(){
 const light=localStorage.getItem("karevizyon_theme")==="light";
 document.body.classList.toggle("light",light);
@@ -524,7 +599,8 @@ function showPage(name){
 if(name==="profile"&&!currentUser){showPage("auth");return}
 if(name==="admin"&&!isAdmin()){alert(t("adminOnly"));showPage("home");return}
 document.querySelectorAll("main section[id$='Page']").forEach(s=>s.classList.add("hidden"));
-const page=document.getElementById(name+"Page");if(page)page.classList.remove("hidden");
+const page=document.getElementById(name+"Page");
+if(page)page.classList.remove("hidden");
 if(name==="films")searchMovies();
 if(name==="favorites")renderFavorites();
 if(name==="admin"){backAdmin();fillEpisodeMovieSelect();fillAdTargetMovieSelect();loadAdminData();loadAdminUsers();loadAdminEpisodes()}
