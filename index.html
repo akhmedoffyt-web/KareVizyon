@@ -19,10 +19,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
 nav button,.secondary{background:transparent;color:var(--text)}
 nav button:hover,.secondary:hover{background:var(--card)}
 .danger{background:#555}
-.icon-btn{background:var(--card);color:var(--text);padding:9px 12px;border:1px solid var(--border);min-width:42px;min-height:40px}
+.icon-btn{background:var(--card);color:var(--text);border:1px solid var(--border);width:48px;height:46px;padding:0;font-size:25px;display:flex;align-items:center;justify-content:center;border-radius:9px}
 .lang-wrap{position:relative}
-.lang-menu{position:absolute;right:0;top:48px;background:var(--panel);border:1px solid var(--border);border-radius:9px;padding:8px;width:185px;box-shadow:0 8px 25px #0005}
-.lang-menu button{width:100%;text-align:left;background:transparent;color:var(--text)}
+.lang-menu{position:absolute;right:0;top:55px;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:8px;width:190px;box-shadow:0 8px 25px #0008;z-index:100}
+.lang-menu button{width:100%;text-align:left;background:transparent;color:var(--text);padding:12px;border-radius:7px;font-size:14px}
+.lang-menu button:hover,.lang-menu button.selected{background:var(--card);color:var(--red)}
 main{padding:25px 5%;min-height:75vh}
 h1,h2{margin-top:10px}
 .hero{background:linear-gradient(100deg,#45070c,#171717);padding:35px 25px;border-radius:12px;margin-bottom:25px;color:white}
@@ -64,8 +65,6 @@ footer{text-align:center;padding:25px;color:var(--muted);background:var(--header
 .episode-nav-btn:disabled{opacity:.35;cursor:not-allowed}
 .favorite-heart{position:absolute;top:9px;right:9px;width:39px;height:39px;padding:0;border-radius:50%;background:#111c;color:white;border:1px solid #ffffff66;font-size:23px;display:flex;align-items:center;justify-content:center;z-index:2}
 .favorite-heart.active{color:#ff2635;background:#fff}
-
-/* Video reklamı yalnız pleyerin daxilində */
 .video-player-shell{position:relative;width:100%;background:#000;border-radius:8px;overflow:hidden}
 .video-player-shell video{display:block;width:100%;max-height:65vh;border-radius:0}
 .ad-player{position:absolute;inset:0;background:#000;z-index:5;display:flex;align-items:center;justify-content:center;padding:12px}
@@ -75,8 +74,6 @@ footer{text-align:center;padding:25px;color:var(--muted);background:var(--header
 .ad-skip{background:#333;color:white;border:1px solid #777;margin-top:10px}
 .ad-countdown{color:#ddd;font-size:14px}
 .ad-target-link{display:inline-block;margin-top:9px;color:white;background:var(--red);padding:9px 14px;border-radius:6px;text-decoration:none;font-size:13px}
-
-/* Admin paneli */
 .admin-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .admin-dashboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:20px}
 .admin-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:left;cursor:pointer;transition:.2s;min-height:145px;color:var(--text)}
@@ -113,15 +110,15 @@ nav button{padding:7px}main{padding:18px 4%}
 <button onclick="showPage('favorites')">♥ Sevimlilər</button>
 </nav>
 <div class="header-tools">
-<div class="lang-wrap">
-<button class="icon-btn" onclick="toggleLangMenu()" title="Dil seçimi">◎</button>
+<div class="lang-wrap" id="langWrap">
+<button class="icon-btn" onclick="toggleLangMenu(event)" title="Dil seçimi" aria-label="Dil seçimi">🌐</button>
 <div id="langMenu" class="lang-menu hidden">
-<button onclick="setLanguage('az')">Azərbaycan dili</button>
-<button onclick="setLanguage('ru')">Русский</button>
-<button onclick="setLanguage('en')">English</button>
+<button data-lang="az" onclick="setLanguage('az',event)">🇦🇿 Azərbaycan dili</button>
+<button data-lang="ru" onclick="setLanguage('ru',event)">🇷🇺 Русский</button>
+<button data-lang="en" onclick="setLanguage('en',event)">🇬🇧 English</button>
 </div>
 </div>
-<button class="icon-btn" onclick="toggleTheme()" id="themeBtn" title="Görünüş">☼</button>
+<button class="icon-btn" onclick="toggleTheme()" id="themeBtn" title="Görünüş">☾</button>
 <button id="loginBtn" onclick="showPage('auth')" data-i18n="login">Giriş</button>
 <button id="profileBtn" class="hidden secondary" onclick="showPage('profile')" data-i18n="profile">Profilim</button>
 <button id="adminBtn" class="hidden" onclick="showPage('admin')" data-i18n="admin">Admin paneli</button>
@@ -175,11 +172,7 @@ nav button{padding:7px}main{padding:18px 4%}
 
 <section id="adminPage" class="hidden">
 <div class="panel">
-<div class="admin-heading">
-<h1>⚙ KareVizyon Admin</h1>
-<span class="badge">İDARƏETMƏ PANELİ</span>
-</div>
-
+<div class="admin-heading"><h1>⚙ KareVizyon Admin</h1><span class="badge">İDARƏETMƏ PANELİ</span></div>
 <div id="adminDashboard" class="admin-dashboard">
 <button class="admin-card" onclick="openAdminSection('stats')"><span class="admin-icon">📊</span><strong>Statistika</strong><small>Saytın ümumi göstəriciləri</small></button>
 <button class="admin-card" onclick="openAdminSection('movies')"><span class="admin-icon">🎬</span><strong>Filmlər</strong><small>Film əlavə et və idarə et</small></button>
@@ -190,7 +183,6 @@ nav button{padding:7px}main{padding:18px 4%}
 <button class="admin-card" onclick="openAdminSection('reviews')"><span class="admin-icon">💬</span><strong>Şərhlər və reytinqlər</strong><small>İstifadəçi rəylərini idarə et</small></button>
 </div>
 
-<!-- STATİSTİKA -->
 <div id="adminStats" class="admin-view hidden">
 <div class="admin-view-header"><button class="secondary" onclick="backAdmin()">← Geri</button><h2>Statistika</h2></div>
 <div class="stat-grid">
@@ -198,10 +190,8 @@ nav button{padding:7px}main{padding:18px 4%}
 <div class="stat">İstifadəçilər<strong id="statUsers">0</strong></div>
 <div class="stat">Baxışlar<strong id="statViews">0</strong></div>
 <div class="stat">Rəylər<strong id="statReviews">0</strong></div>
-</div>
-</div>
+</div></div>
 
-<!-- FİLMLƏR -->
 <div id="adminMoviesView" class="admin-view hidden">
 <div class="admin-view-header"><button class="secondary" onclick="backAdmin()">← Geri</button><h2>Filmlər</h2></div>
 <div class="admin-section">
@@ -211,13 +201,10 @@ nav button{padding:7px}main{padding:18px 4%}
 <label>Açıqlama</label><textarea id="movieDescription"></textarea>
 <label>Poster şəkli</label><input id="posterFile" type="file" accept="image/*">
 <label>Video faylı (serialdırsa boş saxla)</label><input id="videoFile" type="file" accept="video/*">
-<button id="uploadBtn" onclick="uploadMovie()">Filmi əlavə et</button>
-<div id="uploadMessage" class="small"></div>
-</div>
-<h3>Yüklədiyin filmlər</h3><div id="adminMovies" class="grid"></div>
+<button id="uploadBtn" onclick="uploadMovie()">Filmi əlavə et</button><div id="uploadMessage" class="small"></div>
+</div><h3>Yüklədiyin filmlər</h3><div id="adminMovies" class="grid"></div>
 </div>
 
-<!-- BÖLÜMLƏR -->
 <div id="adminEpisodesView" class="admin-view hidden">
 <div class="admin-view-header"><button class="secondary" onclick="backAdmin()">← Geri</button><h2>Seriallar və bölümlər</h2></div>
 <div class="admin-section">
@@ -226,28 +213,21 @@ nav button{padding:7px}main{padding:18px 4%}
 <label>Bölüm nömrəsi</label><input id="episodeNumber" type="number" min="1" step="1">
 <label>Bölümün adı</label><input id="episodeTitle">
 <label>Bölüm video faylı</label><input id="episodeVideo" type="file" accept="video/*">
-<button id="episodeUploadBtn" onclick="uploadEpisode()">Bölümü əlavə et</button>
-<div id="episodeMessage" class="small"></div>
+<button id="episodeUploadBtn" onclick="uploadEpisode()">Bölümü əlavə et</button><div id="episodeMessage" class="small"></div>
 </div>
-<div class="admin-section">
-<div class="row"><h3>Bölümlərin idarə edilməsi</h3><button class="secondary" onclick="loadAdminEpisodes()">Yenilə</button></div>
-<div id="adminEpisodes"></div>
-</div>
+<div class="admin-section"><div class="row"><h3>Bölümlərin idarə edilməsi</h3><button class="secondary" onclick="loadAdminEpisodes()">Yenilə</button></div><div id="adminEpisodes"></div></div>
 </div>
 
-<!-- REKLAM ƏLAVƏ ET -->
 <div id="adminAdsView" class="admin-view hidden">
 <div class="admin-view-header"><button class="secondary" onclick="backAdmin()">← Geri</button><h2>Reklam əlavə et</h2></div>
 <div class="admin-section">
-<p class="small">Reklam yalnız video pleyerdə göstərilir. Ana səhifədə və filmlər siyahısında reklam banneri göstərilmir.</p>
+<p class="small">Reklam yalnız video pleyerdə göstərilir.</p>
 <label>Reklamın adı</label><input id="adTitle" placeholder="Reklamın adı">
 <label>Video reklam faylı</label><input id="adVideoFile" type="file" accept="video/*">
 <label>Reklam linki (istəyə bağlı)</label><input id="adLink" placeholder="https://...">
 <label>Reklamın göstərilmə yeri</label>
 <select id="adPlacement" onchange="updateAdMediaFields()">
-<option value="preroll">Videodan əvvəl</option>
-<option value="midroll">Videonun ortasında / müəyyən intervalda</option>
-<option value="postroll">Video bitəndə</option>
+<option value="preroll">Videodan əvvəl</option><option value="midroll">Videonun ortasında / müəyyən intervalda</option><option value="postroll">Video bitəndə</option>
 </select>
 <div id="adTargetBox">
 <strong>Reklam hansı videoda göstərilsin?</strong>
@@ -257,73 +237,38 @@ nav button{padding:7px}main{padding:18px 4%}
 </div>
 <div id="midrollField" class="hidden">
 <label>Orta reklamın qaydası</label>
-<select id="adMidrollMode" onchange="updateMidrollMode()">
-<option value="once">Videonun müəyyən vaxtında bir dəfə</option>
-<option value="repeat">Hər müəyyən dəqiqədən bir təkrar</option>
-</select>
-<div id="midrollOnceBox">
-<label>Neçənci saniyədə göstərilsin?</label><input id="adMidroll" type="number" min="1" placeholder="Məsələn: 300">
-<p class="small">300 saniyə = 5 dəqiqə.</p>
-</div>
+<select id="adMidrollMode" onchange="updateMidrollMode()"><option value="once">Müəyyən vaxtda bir dəfə</option><option value="repeat">Hər müəyyən dəqiqədən bir</option></select>
+<div id="midrollOnceBox"><label>Neçənci saniyədə göstərilsin?</label><input id="adMidroll" type="number" min="1" placeholder="Məsələn: 300"></div>
 <div id="midrollRepeatBox" class="hidden">
-<label>Neçə dəqiqədən bir reklam göstərilsin?</label>
-<select id="adIntervalPreset" onchange="setIntervalPreset()">
-<option value="5">Hər 5 dəqiqədən bir</option>
-<option value="10" selected>Hər 10 dəqiqədən bir</option>
-<option value="15">Hər 15 dəqiqədən bir</option>
-<option value="20">Hər 20 dəqiqədən bir</option>
-<option value="custom">Özüm təyin edəcəyəm</option>
-</select>
-<div id="customIntervalBox" class="hidden">
-<label>İstədiyin dəqiqə</label><input id="adCustomInterval" type="number" min="1" placeholder="Məsələn: 7">
-</div>
-<p class="small">Məsələn, 10 seçsən video başladıqdan sonra hər 10 dəqiqədən bir reklam göstəriləcək.</p>
-</div>
-</div>
-<label>Reklamı keçmək üçün gözləmə (saniyə)</label>
-<input id="adSkip" type="number" min="0" value="5">
-<p class="small">0 yazsan reklam dərhal keçilə biləcək. Keçilməz reklam üçün bu sahəyə böyük rəqəm yaz.</p>
-<div class="row">
-<div><label>Başlama tarixi</label><input id="adStart" type="date"></div>
-<div><label>Bitmə tarixi</label><input id="adEnd" type="date"></div>
-</div>
-<button id="saveAdBtn" onclick="addAd()">Reklamı yadda saxla</button>
-<div id="adMessage" class="small"></div>
-</div>
-</div>
+<label>Neçə dəqiqədən bir?</label>
+<select id="adIntervalPreset" onchange="setIntervalPreset()"><option value="5">Hər 5 dəqiqə</option><option value="10" selected>Hər 10 dəqiqə</option><option value="15">Hər 15 dəqiqə</option><option value="20">Hər 20 dəqiqə</option><option value="custom">Özüm təyin edəcəyəm</option></select>
+<div id="customIntervalBox" class="hidden"><label>İstədiyin dəqiqə</label><input id="adCustomInterval" type="number" min="1"></div>
+</div></div>
+<label>Reklamı keçmək üçün gözləmə (saniyə)</label><input id="adSkip" type="number" min="0" value="5">
+<div class="row"><div><label>Başlama tarixi</label><input id="adStart" type="date"></div><div><label>Bitmə tarixi</label><input id="adEnd" type="date"></div></div>
+<button id="saveAdBtn" onclick="addAd()">Reklamı yadda saxla</button><div id="adMessage" class="small"></div>
+</div></div>
 
-<!-- REKLAM İDARƏETMƏSİ -->
 <div id="adminAdSettingsView" class="admin-view hidden">
 <div class="admin-view-header"><button class="secondary" onclick="backAdmin()">← Geri</button><h2>Reklam idarəetməsi</h2></div>
-<div class="admin-section">
-<h3>Reklamların idarə edilməsi</h3>
-<p class="small">Reklamı aktivləşdir, deaktiv et, statistikaya bax və ya sil.</p>
-<button class="secondary" onclick="loadAdminAds()">Reklamları yenilə</button>
-<div id="adminAds"></div>
-</div>
+<div class="admin-section"><button class="secondary" onclick="loadAdminAds()">Reklamları yenilə</button><div id="adminAds"></div></div>
 </div>
 
-<!-- İSTİFADƏÇİLƏR -->
 <div id="adminUsersView" class="admin-view hidden">
 <div class="admin-view-header"><button class="secondary" onclick="backAdmin()">← Geri</button><h2>İstifadəçilər</h2></div>
-<button class="secondary" onclick="loadAdminUsers()">İstifadəçiləri yenilə</button>
-<div id="adminUsers"></div>
+<button class="secondary" onclick="loadAdminUsers()">İstifadəçiləri yenilə</button><div id="adminUsers"></div>
 </div>
 
-<!-- RƏYLƏR -->
 <div id="adminReviewsView" class="admin-view hidden">
-<div class="admin-view-header"><button class="secondary" onclick="backAdmin()">← Geri</button><h2>Şərhlər və reytinqlər</h2></div>
-<div id="adminReviews"></div>
+<div class="admin-view-header"><button class="secondary" onclick="backAdmin()">← Geri</button><h2>Şərhlər və reytinqlər</h2></div><div id="adminReviews"></div>
 </div>
-</div>
-</section>
+</div></section>
 
 <section id="watchPage" class="hidden">
 <button class="danger" onclick="showPage('films')" data-i18n="back">Geri</button>
 <div class="panel">
 <h1 id="watchTitle"></h1><p id="watchGenre" class="muted"></p><p id="watchDescription"></p>
 <div class="row"><button id="favoriteBtn" onclick="toggleFavorite()" class="secondary">♥ Sevimlilərə əlavə et</button><span id="viewCount" class="small"></span></div>
-
 <div id="singleVideoArea">
 <div class="video-player-shell">
 <video id="watchVideo" controls playsinline></video>
@@ -333,23 +278,15 @@ nav button{padding:7px}main{padding:18px 4%}
 <video id="adVideoPlayer" playsinline></video>
 <div id="adTargetLinkWrap"></div>
 <button id="skipAdBtn" class="ad-skip" disabled>Reklamı keç</button>
-</div>
-</div>
-</div>
+</div></div></div>
 <div class="episode-navigation hidden" id="episodeNavigation">
 <button id="prevEpisodeBtn" class="episode-nav-btn" onclick="changeEpisode(-1)" disabled>‹ Əvvəlki bölüm</button>
 <button id="allEpisodesBtn" class="episode-nav-btn" onclick="showAllEpisodes()">Bütün bölümlər</button>
 <button id="nextEpisodeBtn" class="episode-nav-btn" onclick="changeEpisode(1)" disabled>Sonrakı bölüm ›</button>
-</div>
-</div>
-
-<div id="episodesArea" class="hidden">
-<h2 data-i18n="episodes">Bölümlər</h2><p class="muted" id="episodeCount"></p><div id="episodeList" class="episode-list"></div>
-</div>
-<p id="watchMessage" class="muted"></p>
-<hr>
-<h2 data-i18n="reviews">Reytinq və şərhlər</h2>
-<p id="averageRating" class="stars"></p>
+</div></div>
+<div id="episodesArea" class="hidden"><h2 data-i18n="episodes">Bölümlər</h2><p class="muted" id="episodeCount"></p><div id="episodeList" class="episode-list"></div></div>
+<p id="watchMessage" class="muted"></p><hr>
+<h2 data-i18n="reviews">Reytinq və şərhlər</h2><p id="averageRating" class="stars"></p>
 <div id="reviewForm" class="hidden">
 <label data-i18n="yourRating">Qiymətin (1–5)</label>
 <select id="reviewRating"><option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option></select>
@@ -357,8 +294,7 @@ nav button{padding:7px}main{padding:18px 4%}
 <button onclick="submitReview()" data-i18n="sendReview">Rəy göndər</button>
 </div>
 <p id="reviewLogin" class="small"></p><div id="reviewsList"></div>
-</div>
-</section>
+</div></section>
 </main>
 <footer>© 2026 KareVizyon</footer>
 
@@ -373,8 +309,7 @@ let currentUser=null,movies=[],isSignup=false,currentMovie=null,currentEpisodes=
 let currentEpisode=null,favorites=new Set(),progressRows=[],currentAds=[];
 let progressTimer=null,viewCountForMovie=0,language=localStorage.getItem("karevizyon_language")||"az";
 let adQueue=[],activeAd=null,adFinishCallback=null,adSkipTimer=null;
-let preRollDone=false,postRollDone=false,playedMidrolls=new Set();
-let adIsPlaying=false,lastIntervalAdTimes={};
+let preRollDone=false,postRollDone=false,playedMidrolls=new Set(),adIsPlaying=false,lastIntervalAdTimes={};
 
 const words={
 az:{home:"Ana səhifə",films:"Filmlər",login:"Giriş",profile:"Profilim",admin:"Admin paneli",logout:"Çıxış",heroText:"Sevdiyin filmləri burada kəşf et.",watchFilms:"Filmlərə bax",continue:"İzləməyə davam et",latest:"Son əlavə olunan filmlər",username:"İstifadəçi adı",email:"E-poçt",password:"Şifrə",episodes:"Bölümlər",reviews:"Reytinq və şərhlər",yourRating:"Qiymətin (1–5)",sendReview:"Rəy göndər",back:"Geri",watch:"İzlə",edit:"Redaktə et",delete:"Sil",empty:"Hələ film əlavə edilməyib.",search:"Film adı və ya janr axtar...",searchEmpty:"Film tapılmadı.",addFavorite:"♥ Sevimlilərə əlavə et",removeFavorite:"♥ Sevimlilərdən çıxar",noFavorites:"Hələ sevimli film yoxdur.",noContinue:"İzləməyə davam etdiyin film yoxdur.",resume:"Davam et",loginRequired:"Əvvəlcə hesaba daxil ol.",chooseEpisode:"İzləmək üçün istədiyin bölümü seç.",noVideo:"Bu filmə hələ video əlavə edilməyib.",confirmDelete:"Silmək istədiyinə əminsən?",movieAdded:"Film uğurla əlavə edildi!",episodeAdded:"Bölüm uğurla əlavə edildi.",reviewSent:"Rəyin yadda saxlanıldı.",adSaved:"Reklam əlavə edildi.",adminOnly:"Bu səhifəyə giriş icazən yoxdur.",viewsLabel:"baxış",noReviews:"Hələ rəy yazılmayıb.",adEmpty:"Hələ reklam yoxdur.",adActive:"Aktiv",adOff:"Deaktiv",activate:"Aktiv et",deactivate:"Deaktiv et"},
@@ -383,16 +318,40 @@ en:{home:"Home",films:"Films",login:"Login",profile:"My profile",admin:"Admin pa
 };
 
 function t(k){return words[language]?.[k]||words.az[k]||k}
-function setLanguage(lang){if(!words[lang])return;language=lang;localStorage.setItem("karevizyon_language",lang);document.documentElement.lang=lang;document.getElementById("langMenu").classList.add("hidden");applyLanguage()}
-function toggleLangMenu(){document.getElementById("langMenu").classList.toggle("hidden")}
+function setLanguage(lang,event){
+if(event)event.stopPropagation();
+if(!words[lang])return;
+language=lang;localStorage.setItem("karevizyon_language",lang);
+document.documentElement.lang=lang;
+document.getElementById("langMenu").classList.add("hidden");
+document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("selected",b.dataset.lang===lang));
+applyLanguage();
+}
+function toggleLangMenu(event){
+event.stopPropagation();
+document.getElementById("langMenu").classList.toggle("hidden");
+}
+document.addEventListener("click",event=>{
+const wrap=document.getElementById("langWrap");
+if(!wrap.contains(event.target))document.getElementById("langMenu").classList.add("hidden");
+});
 function applyLanguage(){
 document.querySelectorAll("[data-i18n]").forEach(el=>{if(words[language][el.dataset.i18n])el.textContent=t(el.dataset.i18n)});
 const s=document.getElementById("searchInput");if(s)s.placeholder=t("search");
 document.getElementById("switchText").innerHTML=isSignup?`Hesabın var? <a href="#" onclick="toggleAuth();return false" style="color:var(--red)">Daxil ol</a>`:`Hesabın yoxdur? <a href="#" onclick="toggleAuth();return false" style="color:var(--red)">Qeydiyyat</a>`;
-renderMovies(movies,"homeMovies");renderFavorites();renderContinue();
+renderMovies(movies,"homeMovies");renderFavorites();renderContinue();updateFavoriteButton();
 }
-function toggleTheme(){document.body.classList.toggle("light");localStorage.setItem("karevizyon_theme",document.body.classList.contains("light")?"light":"dark")}
-function loadTheme(){document.body.classList.toggle("light",localStorage.getItem("karevizyon_theme")==="light")}
+function toggleTheme(){
+document.body.classList.toggle("light");
+const light=document.body.classList.contains("light");
+localStorage.setItem("karevizyon_theme",light?"light":"dark");
+document.getElementById("themeBtn").textContent=light?"☀":"☾";
+}
+function loadTheme(){
+const light=localStorage.getItem("karevizyon_theme")==="light";
+document.body.classList.toggle("light",light);
+document.getElementById("themeBtn").textContent=light?"☀":"☾";
+}
 function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function safeUrl(v){try{const u=new URL(v);return ["http:","https:"].includes(u.protocol)?u.href:""}catch{return ""}}
 function isAdmin(){return !!(currentUser?.email&&currentUser.email.toLowerCase()===ADMIN_EMAIL)}
@@ -423,10 +382,7 @@ if(section==="users")loadAdminUsers();
 if(section==="reviews")loadAdminReviews();
 window.scrollTo(0,0);
 }
-function backAdmin(){
-document.getElementById("adminDashboard").classList.remove("hidden");
-document.querySelectorAll(".admin-view").forEach(v=>v.classList.add("hidden"));
-}
+function backAdmin(){document.getElementById("adminDashboard").classList.remove("hidden");document.querySelectorAll(".admin-view").forEach(v=>v.classList.add("hidden"))}
 function updateAccount(){
 const logged=!!currentUser;
 document.getElementById("loginBtn").classList.toggle("hidden",logged);
@@ -469,7 +425,8 @@ await db.auth.signOut();currentUser=null;favorites.clear();progressRows=[];updat
 async function loadMovies(){
 const {data,error}=await db.from("movies").select("*").order("created_at",{ascending:false});
 if(error){console.error(error);return}
-movies=data||[];renderMovies(movies,"homeMovies");renderMovies(movies,"allMovies");
+movies=data||[];
+renderMovies(movies,"homeMovies");renderMovies(movies,"allMovies");
 if(isAdmin())renderAdminMovies();
 fillEpisodeMovieSelect();fillAdTargetMovieSelect();await loadAds();
 }
@@ -551,10 +508,11 @@ const {data,error}=await db.from("episodes").select("*").eq("movie_id",id).order
 if(error){document.getElementById("watchMessage").textContent=error.message;return}
 currentEpisodes=data||[];
 if(currentEpisodes.length){
-document.getElementById("singleVideoArea").classList.add("hidden");
-document.getElementById("episodesArea").classList.remove("hidden");
-document.getElementById("episodeCount").textContent=currentEpisodes.length+" bölüm";
-renderEpisodes();document.getElementById("watchMessage").textContent=t("chooseEpisode");
+/* Serial açılan kimi ilk bölüm avtomatik başlayır */
+document.getElementById("episodesArea").classList.add("hidden");
+document.getElementById("singleVideoArea").classList.remove("hidden");
+renderEpisodes();
+await playEpisode(currentEpisodes[0].id);
 }else{
 document.getElementById("episodesArea").classList.add("hidden");
 document.getElementById("singleVideoArea").classList.remove("hidden");
@@ -582,26 +540,33 @@ document.getElementById("episodeNavigation").classList.toggle("hidden",!has);
 function changeEpisode(direction){
 if(!currentEpisode)return;
 const index=currentEpisodes.findIndex(e=>e.id===currentEpisode.id),next=index+direction;
-if(next<0||next>=currentEpisodes.length)return;playEpisode(currentEpisodes[next].id);
+if(next<0||next>=currentEpisodes.length)return;
+playEpisode(currentEpisodes[next].id);
 }
 async function showAllEpisodes(){
-if(!currentEpisodes.length)return;await saveProgress();
+if(!currentEpisodes.length)return;
+await saveProgress();
 const video=document.getElementById("watchVideo");clearTimeout(progressTimer);video.pause();video.removeAttribute("src");video.load();currentEpisode=null;
-document.getElementById("singleVideoArea").classList.add("hidden");document.getElementById("episodesArea").classList.remove("hidden");
-document.getElementById("watchTitle").textContent=currentMovie.title;document.getElementById("watchMessage").textContent=t("chooseEpisode");renderEpisodes();
+document.getElementById("singleVideoArea").classList.add("hidden");
+document.getElementById("episodesArea").classList.remove("hidden");
+document.getElementById("watchTitle").textContent=currentMovie.title;
+document.getElementById("watchMessage").textContent=t("chooseEpisode");
+renderEpisodes();
 }
 async function playEpisode(id){
 const ep=currentEpisodes.find(e=>e.id===id);if(!ep)return;
 stopAdPlayback();await saveProgress();
 const video=document.getElementById("watchVideo");clearTimeout(progressTimer);video.pause();currentEpisode=ep;
 preRollDone=false;postRollDone=false;playedMidrolls.clear();lastIntervalAdTimes={};updateEpisodeButtons();
-document.getElementById("episodesArea").classList.add("hidden");document.getElementById("singleVideoArea").classList.remove("hidden");
+document.getElementById("episodesArea").classList.add("hidden");
+document.getElementById("singleVideoArea").classList.remove("hidden");
 document.getElementById("watchTitle").textContent=currentMovie.title+" — "+ep.episode_number+". bölüm";
 document.getElementById("watchMessage").textContent=ep.title||"";
 video.removeAttribute("src");video.load();video.src=ep.video_url;video.load();restoreProgress(ep.id);
 }
 async function resumeMovie(movieId,episodeId){
-await openMovie(movieId);if(episodeId){const ep=currentEpisodes.find(e=>e.id===episodeId);if(ep)await playEpisode(ep.id)}
+await openMovie(movieId);
+if(episodeId){const ep=currentEpisodes.find(e=>e.id===episodeId);if(ep)await playEpisode(ep.id)}
 }
 function restoreProgress(episodeId){
 if(!currentUser||!currentMovie)return;
@@ -618,10 +583,11 @@ const values={user_id:currentUser.id,movie_id:currentMovie.id,episode_id:episode
 let result;if(existing)result=await db.from("watch_progress").update(values).eq("id",existing.id);
 else result=await db.from("watch_progress").insert(values).select().single();
 if(result.error){console.warn(result.error.message);return}
-if(existing)Object.assign(existing,values);else if(result.data)progressRows.unshift(result.data);renderContinue();
+if(existing)Object.assign(existing,values);else if(result.data)progressRows.unshift(result.data);
+renderContinue();
 }
 
-/* REKLAM SİSTEMİ: yalnız video pleyerdə */
+/* REKLAM SİSTEMİ */
 function getVideoAds(placement){
 const now=Date.now();
 return currentAds.filter(a=>{
@@ -648,13 +614,14 @@ const delay=Math.max(0,Number(activeAd.skip_after_seconds??5));
 overlay.classList.remove("hidden");skip.disabled=delay>0;skip.textContent=delay>0?`Reklamı keç (${delay})`:"Reklamı keç";
 countdown.textContent="Reklam oynayır...";
 const target=safeUrl(activeAd.target_url);
-linkWrap.innerHTML=target?`<a class="ad-target-link" href="${escapeHtml(target)}" target="_blank" rel="noopener noreferrer" onclick="adClick('${escapeHtml(activeAd.id)}')">Reklam linkinə keç →</a>`:"";
+const adId=activeAd.id;
+linkWrap.innerHTML=target?`<a class="ad-target-link" href="${escapeHtml(target)}" target="_blank" rel="noopener noreferrer" onclick="adClick('${escapeHtml(adId)}')">Reklam linkinə keç →</a>`:"";
 adVideo.pause();adVideo.removeAttribute("src");adVideo.src=activeAd.video_url;adVideo.load();
 adVideo.onended=()=>finishCurrentAd(false);adVideo.onerror=()=>finishCurrentAd(false);
 clearInterval(adSkipTimer);let remaining=delay;
 if(delay<=0){skip.disabled=false;skip.textContent="Reklamı keç"}
 else adSkipTimer=setInterval(()=>{remaining--;if(remaining<=0){clearInterval(adSkipTimer);skip.disabled=false;skip.textContent="Reklamı keç"}else skip.textContent=`Reklamı keç (${remaining})`},1000);
-trackAdImpression(activeAd.id);adVideo.play().catch(()=>{countdown.textContent="Reklamı oynatmaq mümkün olmadı."});
+trackAdImpression(adId);adVideo.play().catch(()=>{countdown.textContent="Reklamı oynatmaq mümkün olmadı."});
 }
 async function finishCurrentAd(skipped){
 if(!activeAd)return;
@@ -680,22 +647,15 @@ preRollDone=true;const video=document.getElementById("watchVideo");video.pause()
 startAdSequence(getVideoAds("preroll"),()=>{adIsPlaying=false;video.play().catch(()=>{})});
 }
 });
-
 document.getElementById("watchVideo").addEventListener("timeupdate",()=>{
 const video=document.getElementById("watchVideo");if(adIsPlaying)return;
 const due=[];
 getVideoAds("midroll").forEach(a=>{
-const raw=Number(a.midroll_seconds)||0;
-if(raw===0)return;
-if(raw>0){
-if(video.currentTime>=raw&&!playedMidrolls.has(a.id)){playedMidrolls.add(a.id);due.push(a)}
-}else{
-const interval=Math.abs(raw);
-const last=lastIntervalAdTimes[a.id]||0;
-if(video.currentTime>=interval&&video.currentTime-last>=interval){
-lastIntervalAdTimes[a.id]=video.currentTime;
-due.push(a);
-}
+const raw=Number(a.midroll_seconds)||0;if(raw===0)return;
+if(raw>0){if(video.currentTime>=raw&&!playedMidrolls.has(a.id)){playedMidrolls.add(a.id);due.push(a)}}
+else{
+const interval=Math.abs(raw),last=lastIntervalAdTimes[a.id]||0;
+if(video.currentTime>=interval&&video.currentTime-last>=interval){lastIntervalAdTimes[a.id]=video.currentTime;due.push(a)}
 }
 });
 if(due.length){video.pause();startAdSequence(due,()=>{adIsPlaying=false;video.play().catch(()=>{})});return}
@@ -746,9 +706,7 @@ const select=document.getElementById("episodeMovie");if(!select)return;const old
 select.innerHTML='<option value="">Film seç</option>'+movies.map(m=>`<option value="${m.id}">${escapeHtml(m.title)}</option>`).join("");
 if(movies.some(m=>m.id===old))select.value=old;
 }
-function renderAdminMovies(){
-document.getElementById("adminMovies").innerHTML=movies.length?movies.map(m=>movieCard(m,true)).join(""):`<p class="muted">${t("empty")}</p>`;
-}
+function renderAdminMovies(){document.getElementById("adminMovies").innerHTML=movies.length?movies.map(m=>movieCard(m,true)).join(""):`<p class="muted">${t("empty")}</p>`}
 async function uploadMovie(){
 if(!isAdmin())return;
 const title=document.getElementById("movieTitle").value.trim(),genre=document.getElementById("movieGenre").value.trim(),description=document.getElementById("movieDescription").value.trim(),poster=document.getElementById("posterFile").files[0],video=document.getElementById("videoFile").files[0],status=document.getElementById("uploadMessage"),btn=document.getElementById("uploadBtn");
@@ -837,79 +795,47 @@ const {data,error}=await db.from("episodes").select("id,episode_number,title").e
 if(error){console.warn(error.message);return}
 select.innerHTML='<option value="">Bütün film / serial</option>'+(data||[]).map(ep=>`<option value="${ep.id}">${ep.episode_number}. bölüm — ${escapeHtml(ep.title||"")}</option>`).join("");
 }
-function updateAdMediaFields(){
-const placement=document.getElementById("adPlacement").value;
-document.getElementById("midrollField").classList.toggle("hidden",placement!=="midroll");
-updateMidrollMode();
-}
-function updateMidrollMode(){
-const mode=document.getElementById("adMidrollMode").value;
-document.getElementById("midrollOnceBox").classList.toggle("hidden",mode!=="once");
-document.getElementById("midrollRepeatBox").classList.toggle("hidden",mode!=="repeat");
-}
-function setIntervalPreset(){
-document.getElementById("customIntervalBox").classList.toggle("hidden",document.getElementById("adIntervalPreset").value!=="custom");
-}
+function updateAdMediaFields(){const placement=document.getElementById("adPlacement").value;document.getElementById("midrollField").classList.toggle("hidden",placement!=="midroll");updateMidrollMode()}
+function updateMidrollMode(){const mode=document.getElementById("adMidrollMode").value;document.getElementById("midrollOnceBox").classList.toggle("hidden",mode!=="once");document.getElementById("midrollRepeatBox").classList.toggle("hidden",mode!=="repeat")}
+function setIntervalPreset(){document.getElementById("customIntervalBox").classList.toggle("hidden",document.getElementById("adIntervalPreset").value!=="custom")}
 async function addAd(){
 if(!isAdmin())return;
 const title=document.getElementById("adTitle").value.trim(),link=document.getElementById("adLink").value.trim(),placement=document.getElementById("adPlacement").value,start=document.getElementById("adStart").value,end=document.getElementById("adEnd").value,videoFile=document.getElementById("adVideoFile").files[0],skip=Math.max(0,Number(document.getElementById("adSkip").value??5)),movieId=document.getElementById("adTargetMovie").value||null,episodeId=document.getElementById("adTargetEpisode").value||null,status=document.getElementById("adMessage");
 if(!title){status.textContent="Reklamın adını yaz.";return}
-if(link&&!safeUrl(link)){status.textContent="Reklam linki düzgün deyil. https:// ilə başlayan link daxil et.";return}
+if(link&&!safeUrl(link)){status.textContent="Reklam linki düzgün deyil.";return}
 if(start&&end&&start>end){status.textContent="Tarixləri yoxla.";return}
-if(!videoFile){status.textContent="Video reklam faylını seç.";return}
-if(!videoFile.type.startsWith("video/")){status.textContent="Video formatı seç.";return}
+if(!videoFile||!videoFile.type.startsWith("video/")){status.textContent="Video reklam faylını seç.";return}
 if(!movieId){status.textContent="Reklamın göstəriləcəyi film və ya serialı seç.";return}
 let midroll=null;
 if(placement==="midroll"){
 if(document.getElementById("adMidrollMode").value==="repeat"){
 let minutes=document.getElementById("adIntervalPreset").value;
 if(minutes==="custom")minutes=document.getElementById("adCustomInterval").value;
-minutes=Number(minutes);
-if(!Number.isFinite(minutes)||minutes<1){status.textContent="Düzgün dəqiqə intervalı yaz.";return}
+minutes=Number(minutes);if(!Number.isFinite(minutes)||minutes<1){status.textContent="Düzgün interval yaz.";return}
 midroll=-(minutes*60);
-}else{
-midroll=Number(document.getElementById("adMidroll").value);
-if(!Number.isFinite(midroll)||midroll<1){status.textContent="Reklam saniyəsini daxil et.";return}
-}
+}else{midroll=Number(document.getElementById("adMidroll").value);if(!Number.isFinite(midroll)||midroll<1){status.textContent="Reklam saniyəsini daxil et.";return}}
 }
 const btn=document.getElementById("saveAdBtn");btn.disabled=true;status.textContent="Reklam yüklənir...";
 try{
 const path="ads/videos/"+crypto.randomUUID()+"-"+videoFile.name.replace(/[^a-zA-Z0-9._-]/g,"_");
 const up=await db.storage.from(BUCKET).upload(path,videoFile);if(up.error)throw up.error;
 const videoUrl=db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
-const values={
-title, image_url:null, video_url:videoUrl, media_type:"video",
-target_url:link?safeUrl(link):null, placement,
-midroll_seconds:placement==="midroll"?midroll:null,
-skip_after_seconds:skip,active:false,
-starts_at:start?new Date(start+"T00:00:00").toISOString():null,
-ends_at:end?new Date(end+"T23:59:59").toISOString():null,
-movie_id:movieId,episode_id:episodeId
-};
+const values={title,image_url:null,video_url:videoUrl,media_type:"video",target_url:link?safeUrl(link):null,placement,midroll_seconds:placement==="midroll"?midroll:null,skip_after_seconds:skip,active:false,starts_at:start?new Date(start+"T00:00:00").toISOString():null,ends_at:end?new Date(end+"T23:59:59").toISOString():null,movie_id:movieId,episode_id:episodeId};
 const {error}=await db.from("ads").insert(values);if(error)throw error;
 status.textContent=t("adSaved");
 ["adTitle","adLink","adStart","adEnd","adVideoFile","adMidroll","adCustomInterval"].forEach(id=>document.getElementById(id).value="");
-document.getElementById("adSkip").value="5";
-document.getElementById("adTargetMovie").value="";
-document.getElementById("adTargetEpisode").innerHTML='<option value="">Bütün film / serial</option>';
+document.getElementById("adSkip").value="5";document.getElementById("adTargetMovie").value="";document.getElementById("adTargetEpisode").innerHTML='<option value="">Bütün film / serial</option>';
 await loadAdminAds();await loadAds();
-}catch(e){status.textContent="Xəta: "+e.message}
-finally{btn.disabled=false}
+}catch(e){status.textContent="Xəta: "+e.message}finally{btn.disabled=false}
 }
-
-/* Aktiv video reklamlarını yüklə. Banner reklamları göstərilmir. */
 async function loadAds(){
 const {data,error}=await db.from("ads").select("*").eq("active",true);
 if(error){console.warn("Reklamlar:",error.message);return}
 const now=Date.now();
 currentAds=(data||[]).filter(a=>(!a.starts_at||new Date(a.starts_at).getTime()<=now)&&(!a.ends_at||new Date(a.ends_at).getTime()>=now)&&a.media_type==="video"&&safeUrl(a.video_url));
 }
-async function trackAdImpression(id){
-try{await db.rpc("karevizyon_ad_event",{p_id:id,p_kind:"impression"})}catch(e){console.warn(e)}
-}
-async function adClick(id){
-try{await db.rpc("karevizyon_ad_event",{p_id:id,p_kind:"click"})}catch(e){console.warn(e)}
-}
+async function trackAdImpression(id){try{await db.rpc("karevizyon_ad_event",{p_id:id,p_kind:"impression"})}catch(e){console.warn(e)}}
+async function adClick(id){try{await db.rpc("karevizyon_ad_event",{p_id:id,p_kind:"click"})}catch(e){console.warn(e)}}
 async function loadAdminAds(){
 if(!isAdmin())return;
 const target=document.getElementById("adminAds");
@@ -920,29 +846,17 @@ const movie=movies.find(m=>String(m.id)===String(a.movie_id));
 let timing=a.placement==="preroll"?"Videodan əvvəl":a.placement==="postroll"?"Video bitəndə":"Videonun ortasında";
 if(a.placement==="midroll"&&Number(a.midroll_seconds)<0)timing="Hər "+Math.abs(Number(a.midroll_seconds))/60+" dəqiqədən bir";
 else if(a.placement==="midroll")timing="Videonun "+Math.round(Number(a.midroll_seconds))+"-ci saniyəsində";
-return `<div class="review">
-<strong>${escapeHtml(a.title)}</strong> — ${a.active?t("adActive"):t("adOff")}
-<p class="small">Göstərilmə: ${timing}</p>
-<p class="small">Film: ${escapeHtml(movie?.title||"Seçilmiş video")}</p>
-<p class="small">Baxış: ${a.impressions||0} · Klik: ${a.clicks||0} · Ötürülmə: ${a.skips||0}</p>
-<p class="small">Keçmə vaxtı: ${a.skip_after_seconds??5} saniyə</p>
-<div class="row">
-<button onclick="toggleAd('${a.id}',${!a.active})">${a.active?t("deactivate"):t("activate")}</button>
-<button class="danger" onclick="deleteAd('${a.id}')">${t("delete")}</button>
-</div>
-</div>`;
+return `<div class="review"><strong>${escapeHtml(a.title)}</strong> — ${a.active?t("adActive"):t("adOff")}<p class="small">Göstərilmə: ${timing}</p><p class="small">Film: ${escapeHtml(movie?.title||"Seçilmiş video")}</p><p class="small">Baxış: ${a.impressions||0} · Klik: ${a.clicks||0} · Ötürülmə: ${a.skips||0}</p><p class="small">Keçmə vaxtı: ${a.skip_after_seconds??5} saniyə</p><div class="row"><button onclick="toggleAd('${a.id}',${!a.active})">${a.active?t("deactivate"):t("activate")}</button><button class="danger" onclick="deleteAd('${a.id}')">${t("delete")}</button></div></div>`;
 }).join("")||`<p class="muted">${t("adEmpty")}</p>`;
 }
 async function toggleAd(id,active){
 const {error}=await db.from("ads").update({active}).eq("id",id);
-if(error){alert(error.message);return}
-await loadAdminAds();await loadAds();
+if(error){alert(error.message);return}await loadAdminAds();await loadAds();
 }
 async function deleteAd(id){
 if(!isAdmin()||!confirm(t("confirmDelete")))return;
 const {error}=await db.from("ads").delete().eq("id",id);
-if(error){alert(error.message);return}
-await loadAdminAds();await loadAds();
+if(error){alert(error.message);return}await loadAdminAds();await loadAds();
 }
 
 /* ADMİN STATİSTİKASI VƏ RƏYLƏR */
@@ -970,8 +884,7 @@ return `<div class="review"><strong>${escapeHtml(movie?.title||"Film")}</strong>
 async function deleteReview(id){
 if(!isAdmin()||!confirm(t("confirmDelete")))return;
 const {error}=await db.from("reviews").delete().eq("id",id);
-if(error){alert(error.message);return}
-await loadAdminReviews();await loadAdminData();
+if(error){alert(error.message);return}await loadAdminReviews();await loadAdminData();
 }
 
 /* BAŞLANĞIC */
@@ -982,6 +895,7 @@ else{favorites.clear();progressRows=[];renderFavorites();renderContinue();render
 });
 (async function init(){
 loadTheme();applyLanguage();updateAdMediaFields();
+document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("selected",b.dataset.lang===language));
 const {data,error}=await db.auth.getSession();if(error)console.error(error);
 currentUser=data.session?.user||null;updateAccount();await loadMovies();if(currentUser)await loadUserData();
 })();
