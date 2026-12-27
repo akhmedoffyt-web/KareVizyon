@@ -1175,21 +1175,5 @@ updateAccount();await loadMovies();
 if(currentUser)await loadUserData();
 })();
 </script>
-  <script>
-document.getElementById("watchVideo").addEventListener("pause",async()=>{
-  const v=document.getElementById("watchVideo");
-  await saveProgress();
-  const r=await db.from("watch_progress").select("*").eq("user_id",currentUser?.id);
-  alert([
-    "Düzəliş işləyir: "+String(saveProgress).includes("queue"),
-    "Hesab: "+!!currentUser,
-    "Saniyə: "+Math.round(v.currentTime)+" / "+Math.round(v.duration),
-    "Bazada sətir: "+(r.error?r.error.message:r.data.length),
-    "Saytda sətir: "+progressRows.length,
-    "Son saniyə: "+Math.max(0,...(r.data||[]).map(x=>Math.round(x.position_seconds))),
-    "Mesaj: "+document.getElementById("watchMessage").textContent
-  ].join("\n"));
-});
-</script>
 </body>
 </html>
