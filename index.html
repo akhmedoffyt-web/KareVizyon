@@ -226,6 +226,42 @@ document.querySelectorAll(".movie").forEach(movie=>{
 movie.style.display=movie.innerText.toLowerCase().includes(value)?"block":"none";
 });
 }
+  
+async function updateAccountUI(session) {
+  const actions = document.querySelector(".actions");
+  if (!actions) return;
+
+  if (!session?.user) return;
+
+  actions.replaceChildren();
+
+  const profile = document.createElement("span");
+  profile.textContent = "👤 " + session.user.email;
+  profile.style.color = "white";
+  profile.style.padding = "10px";
+
+  const logout = document.createElement("button");
+  logout.textContent = "Çıxış";
+  logout.className = "red";
+
+  logout.onclick = async () => {
+    await client.auth.signOut();
+    location.reload();
+  };
+
+  actions.append(profile, logout);
+}
+
+if (client) {
+  client.auth.onAuthStateChange((event, session) => {
+    updateAccountUI(session);
+  });
+
+  client.auth.getSession().then(({ data }) => {
+    updateAccountUI(data.session);
+  });
+}
+
 </script>
 </body>
 </html>
