@@ -13,6 +13,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-seri
 header{background:var(--header);padding:15px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--border)}
 .logo{font-size:27px;font-weight:bold;color:var(--red);cursor:pointer}
 nav,.header-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.header-tools{min-width:0}
 button{border:0;border-radius:6px;padding:11px 15px;background:var(--red);color:white;font-weight:bold;cursor:pointer}
 button:hover{filter:brightness(.85)}
 button:disabled{opacity:.5;cursor:not-allowed}
@@ -20,7 +21,7 @@ nav button,.secondary{background:transparent;color:var(--text)}
 nav button:hover,.secondary:hover{background:var(--card)}
 .danger{background:#555}
 
-/* Peşəkar dil və görünüş düymələri */
+/* Rəsmi görünüş düymələri */
 .icon-btn{
 background:transparent;
 color:var(--text);
@@ -33,27 +34,29 @@ align-items:center;
 justify-content:center;
 border-radius:9px;
 transition:background .2s,border-color .2s;
+flex-shrink:0;
 }
-.icon-btn:hover{
-background:var(--card);
-border-color:var(--border);
-filter:none;
-}
+.icon-btn:hover{background:var(--card);border-color:var(--border);filter:none}
 .icon-btn svg{width:21px;height:21px;display:block}
-.lang-wrap{position:relative}
+.lang-wrap{position:relative;flex-shrink:0}
+
+/* DİL MENYUSU — ekran sərhədlərindən kənara çıxmır */
 .lang-menu{
-position:absolute;
-right:0;
-top:calc(100% + 10px);
+position:fixed;
+left:12px;
+top:70px;
 width:215px;
 max-width:calc(100vw - 24px);
+max-height:calc(100dvh - 90px);
+overflow-y:auto;
+overscroll-behavior:contain;
 background:var(--panel);
 border:1px solid var(--border);
 border-radius:11px;
 padding:6px;
 box-shadow:0 12px 35px #0005;
-z-index:1000;
-transform-origin:top right;
+z-index:99999;
+transform-origin:top left;
 animation:menuOpen .16s ease-out;
 }
 @keyframes menuOpen{
@@ -62,13 +65,17 @@ to{opacity:1;transform:translateY(0) scale(1)}
 }
 .lang-menu button{
 width:100%;
+min-width:0;
 display:flex;
 align-items:center;
 justify-content:space-between;
+gap:10px;
 text-align:left;
+white-space:normal;
+overflow-wrap:anywhere;
 background:transparent;
 color:var(--text);
-padding:11px 12px;
+padding:12px;
 border-radius:7px;
 font-size:14px;
 font-weight:normal;
@@ -78,7 +85,7 @@ background:var(--card);
 color:var(--red);
 filter:none;
 }
-.lang-menu .lang-check{font-size:14px;color:var(--red)}
+.lang-menu .lang-check{font-size:14px;color:var(--red);flex-shrink:0}
 .hidden{display:none!important}
 
 main{padding:25px 5%;min-height:75vh}
@@ -98,7 +105,7 @@ textarea{min-height:85px;resize:vertical}
 .movie-info p{font-size:13px;color:var(--muted);margin:0 0 8px}
 .panel{background:var(--panel);border:1px solid var(--border);padding:20px;border-radius:10px;max-width:1000px;margin:20px auto}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.row>*{flex:1}
+.row>*{flex:1;min-width:0}
 #message{padding:10px;color:#ff7777}
 video{width:100%;max-height:65vh;background:#000;border-radius:8px}
 footer{text-align:center;padding:25px;color:var(--muted);background:var(--header)}
@@ -151,15 +158,17 @@ nav button{padding:7px}
 main{padding:18px 4%}
 .hero h1{font-size:26px}
 .movie img{height:190px}
-.header-tools{gap:4px}
+.header-tools{gap:4px;max-width:100%;justify-content:flex-end}
 .icon-btn{width:36px;height:36px}
-.lang-menu{right:0;width:210px;max-width:calc(100vw - 24px)}
+.lang-menu{width:215px;max-width:calc(100vw - 24px)}
 }
 @media(max-width:450px){
 .episode-navigation{gap:5px}
 .episode-nav-btn{padding:10px 5px;font-size:11px;gap:4px}
 .admin-dashboard{grid-template-columns:1fr 1fr}
 .admin-card{padding:14px;min-height:130px}
+.panel{padding:14px}
+.admin-view{padding:13px}
 }
 </style>
 </head>
@@ -399,7 +408,7 @@ en:{home:"Home",films:"Films",login:"Login",profile:"My profile",admin:"Admin pa
 
 function t(k){return words[language]?.[k]||words.az[k]||k}
 
-/* Yeni rəsmi görünüş ikonları */
+/* Rəsmi görünüş ikonları */
 function updateThemeIcon(){
 const light=document.body.classList.contains("light");
 const btn=document.getElementById("themeBtn");
@@ -408,6 +417,31 @@ btn.innerHTML=light
 :`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"/></svg>`;
 btn.title=light?"Gecə rejimi":"Gündüz rejimi";
 btn.setAttribute("aria-label",btn.title);
+}
+
+/* DİL MENYUSUNUN EKRANA GÖRƏ YERLƏŞDİRİLMƏSİ */
+function positionLangMenu(){
+const menu=document.getElementById("langMenu");
+const btn=document.getElementById("langBtn");
+if(menu.classList.contains("hidden"))return;
+
+const rect=btn.getBoundingClientRect();
+const margin=12;
+const menuWidth=Math.min(215,window.innerWidth-margin*2);
+menu.style.width=menuWidth+"px";
+
+const menuHeight=menu.offsetHeight;
+let left=rect.right-menuWidth;
+left=Math.max(margin,Math.min(left,window.innerWidth-menuWidth-margin));
+
+let top=rect.bottom+8;
+if(top+menuHeight>window.innerHeight-margin){
+top=rect.top-menuHeight-8;
+}
+top=Math.max(margin,Math.min(top,window.innerHeight-menuHeight-margin));
+
+menu.style.left=left+"px";
+menu.style.top=top+"px";
 }
 
 function setLanguage(lang,event){
@@ -429,14 +463,23 @@ event.stopPropagation();
 const menu=document.getElementById("langMenu");
 const btn=document.getElementById("langBtn");
 const opening=menu.classList.contains("hidden");
-menu.classList.toggle("hidden");
-btn.setAttribute("aria-expanded",String(opening));
+
+if(opening){
+menu.classList.remove("hidden");
+btn.setAttribute("aria-expanded","true");
+requestAnimationFrame(positionLangMenu);
+}else{
+closeLangMenu();
+}
 }
 
 function closeLangMenu(){
 document.getElementById("langMenu").classList.add("hidden");
 document.getElementById("langBtn").setAttribute("aria-expanded","false");
 }
+
+window.addEventListener("resize",positionLangMenu);
+window.addEventListener("scroll",positionLangMenu,true);
 
 document.addEventListener("click",event=>{
 const wrap=document.getElementById("langWrap");
