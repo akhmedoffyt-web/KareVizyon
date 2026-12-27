@@ -133,19 +133,6 @@ main{padding:18px 4%}
 }
 </style>
 </head>
-  <script>
-document.getElementById("watchVideo").addEventListener("pause",async()=>{
-  const v=document.getElementById("watchVideo");
-  let info="Yeni kod: "+(typeof saveQueue!=="undefined"?"var":"YOXDUR")
-    +"\nHesab: "+(currentUser?"var":"YOXDUR")
-    +"\nSaniyə: "+Math.round(v.currentTime)+" / "+v.duration;
-  if(currentUser&&currentMovie){
-    const {error}=await db.from("watch_progress").insert({user_id:currentUser.id,movie_id:currentMovie.id,episode_id:currentEpisode?.id||null,position_seconds:v.currentTime,duration_seconds:v.duration||0,updated_at:new Date().toISOString()}).select();
-    info+="\nNəticə: "+(error?error.message:"YAZILDI");
-  }
-  alert(info);
-});
-</script>
 <body>
 
 <header>
