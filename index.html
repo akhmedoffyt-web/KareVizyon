@@ -133,39 +133,6 @@ main{padding:18px 4%}
 }
 </style>
 </head>
-});
-})();
-</script>
-  <script>
-(()=>{
-const v=document.getElementById("watchVideo");
-let queue=Promise.resolve(),last=0,target=0;
-
-window.saveProgress=function(){
-  if(!currentUser||!currentMovie||!Number.isFinite(v.duration)||v.currentTime<2)return Promise.resolve();
-  const row={user_id:currentUser.id,movie_id:currentMovie.id,episode_id:currentEpisode?.id||null,position_seconds:v.currentTime,duration_seconds:v.duration,updated_at:new Date().toISOString()};
-  queue=queue.then(async()=>{
-    const old=progressRows.find(x=>x.movie_id===row.movie_id&&(x.episode_id||null)===row.episode_id);
-    const table=db.from("watch_progress");
-    const {data,error}=await (old?table.update(row).eq("id",old.id):table.insert(row)).select();
-    if(error||!data?.length){document.getElementById("watchMessage").textContent="Saxlanmadı: "+(error?.message||"sətir yenilənmədi");return}
-    progressRows=[data[0],...progressRows.filter(x=>x.id!==data[0].id)];
-    renderContinue();renderHistory();
-  }).catch(e=>console.warn(e));
-  return queue;
-};
-
-window.restoreProgress=function(episodeId){
-  const p=currentUser&&progressRows.find(x=>x.movie_id===currentMovie.id&&(x.episode_id||null)===(episodeId||null));
-  target=p?p.position_seconds:0;
-};
-
-v.addEventListener("playing",()=>{
-  if(target&&target<v.duration-5)v.currentTime=target;
-  target=0;
-});
-v.addEventListener("timeupdate",()=>{
-  if(!adIsPlaying&&!target&&Date.now()-last>5000){last=Date.now();saveProgress()}
 <body>
 
 <header>
