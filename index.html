@@ -13,103 +13,41 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-seri
 header{background:var(--header);padding:15px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--border)}
 .logo{font-size:27px;font-weight:bold;color:var(--red);cursor:pointer;flex-shrink:0}
 nav,.header-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.header-tools{
-min-width:0;
-flex-wrap:nowrap;
-justify-content:flex-end;
-gap:8px;
+nav{gap:7px}
+nav button{
+background:var(--card);
+color:var(--text);
+border:1px solid var(--border);
+border-radius:8px;
+padding:10px 13px;
+font-size:13px;
+font-weight:bold;
+white-space:nowrap;
+transition:.2s;
 }
+nav button:hover{background:var(--panel);border-color:var(--red);filter:none}
+.header-tools{min-width:0;flex-wrap:nowrap;justify-content:flex-end;gap:8px}
 button{border:0;border-radius:6px;padding:11px 15px;background:var(--red);color:white;font-weight:bold;cursor:pointer}
 button:hover{filter:brightness(.85)}
 button:disabled{opacity:.5;cursor:not-allowed}
-nav button,.secondary{background:transparent;color:var(--text)}
-nav button:hover,.secondary:hover{background:var(--card)}
+.secondary{background:transparent;color:var(--text)}
+.secondary:hover{background:var(--card)}
 .danger{background:#555}
-
-/* Rəsmi görünüş düymələri */
-.icon-btn{
-background:transparent;
-color:var(--text);
-border:1px solid transparent;
-width:40px;
-height:40px;
-padding:0;
-display:flex;
-align-items:center;
-justify-content:center;
-border-radius:9px;
-transition:background .2s,border-color .2s;
-flex:0 0 40px;
-}
+.icon-btn{background:transparent;color:var(--text);border:1px solid transparent;width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:9px;transition:background .2s,border-color .2s;flex:0 0 40px}
 .icon-btn:hover{background:var(--card);border-color:var(--border);filter:none}
 .icon-btn svg{width:21px;height:21px;display:block}
 .lang-wrap{position:relative;flex:0 0 40px}
-
-/* Hesab düymələrinin sabit ölçüləri */
-#loginBtn,#profileBtn,#adminBtn,#logoutBtn{
-height:40px;
-padding:0 10px;
-display:inline-flex;
-align-items:center;
-justify-content:center;
-white-space:nowrap;
-overflow:hidden;
-text-overflow:ellipsis;
-flex-shrink:0;
-}
+#loginBtn,#profileBtn,#adminBtn,#logoutBtn{height:40px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0}
 #loginBtn{width:82px}
 #profileBtn{width:112px}
 #adminBtn{width:132px}
 #logoutBtn{width:82px}
-
-/* DİL MENYUSU */
-.lang-menu{
-position:fixed;
-left:12px;
-top:70px;
-width:215px;
-max-width:calc(100vw - 24px);
-max-height:calc(100dvh - 90px);
-overflow-y:auto;
-overscroll-behavior:contain;
-background:var(--panel);
-border:1px solid var(--border);
-border-radius:11px;
-padding:6px;
-box-shadow:0 12px 35px #0005;
-z-index:99999;
-transform-origin:top left;
-animation:menuOpen .16s ease-out;
-}
-@keyframes menuOpen{
-from{opacity:0;transform:translateY(-5px) scale(.98)}
-to{opacity:1;transform:translateY(0) scale(1)}
-}
-.lang-menu button{
-width:100%;
-min-width:0;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:10px;
-text-align:left;
-white-space:normal;
-overflow-wrap:anywhere;
-background:transparent;
-color:var(--text);
-padding:12px;
-border-radius:7px;
-font-size:14px;
-font-weight:normal;
-}
-.lang-menu button:hover,.lang-menu button.selected{
-background:var(--card);
-color:var(--red);
-filter:none;
-}
+.lang-menu{position:fixed;left:12px;top:70px;width:215px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 90px);overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:6px;box-shadow:0 12px 35px #0005;z-index:99999;transform-origin:top left;animation:menuOpen .16s ease-out}
+@keyframes menuOpen{from{opacity:0;transform:translateY(-5px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.lang-menu button{width:100%;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;white-space:normal;overflow-wrap:anywhere;background:transparent;color:var(--text);padding:12px;border-radius:7px;font-size:14px;font-weight:normal}
+.lang-menu button:hover,.lang-menu button.selected{background:var(--card);color:var(--red);filter:none}
 .lang-menu .lang-check{font-size:14px;color:var(--red);flex-shrink:0}
 .hidden{display:none!important}
-
 main{padding:25px 5%;min-height:75vh}
 h1,h2{margin-top:10px}
 .hero{background:linear-gradient(100deg,#45070c,#171717);padding:35px 25px;border-radius:12px;margin-bottom:25px;color:white}
@@ -171,65 +109,25 @@ footer{text-align:center;padding:25px;color:var(--muted);background:var(--header
 .admin-view-header h2{margin:0;flex:1}
 .admin-section{border:1px solid var(--border);border-radius:9px;padding:16px;margin:18px 0;background:var(--card)}
 .video-info{background:var(--card);padding:12px;border-radius:8px;margin:10px 0}
-
-/* Profil sahəsinin sabit düzülüşü */
-#profilePage .panel{
-width:100%;
+#profilePage .panel{width:100%}
+#profilePage .panel>p{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0}
+#profilePage .panel>p strong,#profilePage .panel>p span{overflow-wrap:anywhere}
+#profileContinue{width:100%;min-width:0}
+#profileContinue .movie{min-width:0}
+.header-tools>*{flex-shrink:0}
+.header-tools>button:not(.icon-btn){white-space:nowrap}
+@media(max-width:850px){
+header{justify-content:center}
+.logo{margin-right:auto}
+nav{order:3;width:100%;justify-content:center}
+.header-tools{margin-left:auto}
 }
-#profilePage .panel>p{
-display:flex;
-align-items:center;
-flex-wrap:wrap;
-gap:6px;
-min-width:0;
-}
-#profilePage .panel>p strong,
-#profilePage .panel>p span{
-overflow-wrap:anywhere;
-}
-#profileContinue{
-width:100%;
-min-width:0;
-}
-#profileContinue .movie{
-min-width:0;
-}
-
-/* Hesab düymələri tərcümə zamanı eyni mövqedə qalır */
-.header-tools>*{
-flex-shrink:0;
-}
-.header-tools>button:not(.icon-btn){
-white-space:nowrap;
-}
-
-/* Mobil görünüş */
 @media(max-width:650px){
-header{
-padding:12px 3%;
-gap:8px;
-display:grid;
-grid-template-columns:1fr;
-}
-.logo{
-font-size:23px;
-grid-row:1;
-}
-.header-tools{
-grid-row:2;
-width:100%;
-max-width:100%;
-justify-content:center;
-gap:7px;
-flex-wrap:nowrap;
-}
-nav{
-grid-row:3;
-width:100%;
-justify-content:center;
-gap:5px;
-}
-nav button{padding:7px}
+header{padding:12px 3%;gap:8px;display:grid;grid-template-columns:1fr}
+.logo{font-size:23px;grid-row:1}
+.header-tools{grid-row:2;width:100%;max-width:100%;justify-content:center;gap:7px;flex-wrap:nowrap}
+nav{grid-row:3;width:100%;justify-content:center;gap:5px;flex-wrap:wrap}
+nav button{padding:8px 9px;font-size:11px}
 main{padding:18px 4%}
 .hero h1{font-size:26px}
 .movie img{height:190px}
@@ -249,6 +147,8 @@ main{padding:18px 4%}
 #profileBtn{width:91px;font-size:12px}
 #adminBtn{width:105px;font-size:11px}
 #logoutBtn{width:65px;font-size:12px}
+nav{gap:4px}
+nav button{padding:7px 8px;font-size:10px}
 .episode-navigation{gap:5px}
 .episode-nav-btn{padding:10px 5px;font-size:11px;gap:4px}
 .admin-dashboard{grid-template-columns:1fr 1fr}
@@ -266,29 +166,20 @@ main{padding:18px 4%}
 <button onclick="showPage('home')" data-i18n="home">Ana səhifə</button>
 <button onclick="showPage('films')" data-i18n="films">Filmlər</button>
 <button onclick="showPage('favorites')">♥ Sevimlilər</button>
+<button onclick="showPage('profile')" data-i18n="profile">Profilim</button>
+<button onclick="showPage('history')">İzləmə tarixçəsi</button>
 </nav>
 <div class="header-tools">
-
 <div class="lang-wrap" id="langWrap">
 <button class="icon-btn" onclick="toggleLangMenu(event)" title="Dil seçimi" aria-label="Dil seçimi" aria-expanded="false" id="langBtn">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-<circle cx="12" cy="12" r="9"/>
-<path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>
-</svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
 </button>
 <div id="langMenu" class="lang-menu hidden">
-<button data-lang="az" onclick="setLanguage('az',event)">
-<span>Azərbaycan dili</span><span class="lang-check"></span>
-</button>
-<button data-lang="ru" onclick="setLanguage('ru',event)">
-<span>Русский</span><span class="lang-check"></span>
-</button>
-<button data-lang="en" onclick="setLanguage('en',event)">
-<span>English</span><span class="lang-check"></span>
-</button>
+<button data-lang="az" onclick="setLanguage('az',event)"><span>Azərbaycan dili</span><span class="lang-check"></span></button>
+<button data-lang="ru" onclick="setLanguage('ru',event)"><span>Русский</span><span class="lang-check"></span></button>
+<button data-lang="en" onclick="setLanguage('en',event)"><span>English</span><span class="lang-check"></span></button>
 </div>
 </div>
-
 <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" title="Görünüş" aria-label="Görünüş"></button>
 <button id="loginBtn" onclick="showPage('auth')" data-i18n="login">Giriş</button>
 <button id="profileBtn" class="hidden secondary" onclick="showPage('profile')" data-i18n="profile">Profilim</button>
@@ -322,6 +213,12 @@ main{padding:18px 4%}
 <h1>♥ Sevimlilər</h1>
 <p class="muted">Ürək işarəsi ilə seçdiyin filmlər burada görünəcək.</p>
 <div id="favoritesMovies" class="grid"></div>
+</section>
+
+<section id="historyPage" class="hidden">
+<h1>İzləmə tarixçəsi</h1>
+<p class="muted">İzlədiyin və yarımçıq saxladığın filmlər burada görünəcək.</p>
+<div id="historyMovies" class="grid"></div>
 </section>
 
 <section id="authPage" class="hidden">
@@ -508,8 +405,7 @@ function positionLangMenu(){
 const menu=document.getElementById("langMenu");
 const btn=document.getElementById("langBtn");
 if(menu.classList.contains("hidden"))return;
-const rect=btn.getBoundingClientRect();
-const margin=12;
+const rect=btn.getBoundingClientRect(),margin=12;
 const menuWidth=Math.min(215,window.innerWidth-margin*2);
 menu.style.width=menuWidth+"px";
 const menuHeight=menu.offsetHeight;
@@ -518,17 +414,14 @@ left=Math.max(margin,Math.min(left,window.innerWidth-menuWidth-margin));
 let top=rect.bottom+8;
 if(top+menuHeight>window.innerHeight-margin)top=rect.top-menuHeight-8;
 top=Math.max(margin,Math.min(top,window.innerHeight-menuHeight-margin));
-menu.style.left=left+"px";
-menu.style.top=top+"px";
+menu.style.left=left+"px";menu.style.top=top+"px";
 }
 
 function setLanguage(lang,event){
 if(event)event.stopPropagation();
 if(!words[lang])return;
-language=lang;
-localStorage.setItem("karevizyon_language",lang);
-document.documentElement.lang=lang;
-closeLangMenu();
+language=lang;localStorage.setItem("karevizyon_language",lang);
+document.documentElement.lang=lang;closeLangMenu();
 document.querySelectorAll("[data-lang]").forEach(b=>{
 b.classList.toggle("selected",b.dataset.lang===lang);
 b.querySelector(".lang-check").textContent=b.dataset.lang===lang?"✓":"";
@@ -538,12 +431,9 @@ applyLanguage();
 
 function toggleLangMenu(event){
 event.stopPropagation();
-const menu=document.getElementById("langMenu");
-const btn=document.getElementById("langBtn");
-const opening=menu.classList.contains("hidden");
-if(opening){
-menu.classList.remove("hidden");
-btn.setAttribute("aria-expanded","true");
+const menu=document.getElementById("langMenu"),btn=document.getElementById("langBtn");
+if(menu.classList.contains("hidden")){
+menu.classList.remove("hidden");btn.setAttribute("aria-expanded","true");
 requestAnimationFrame(positionLangMenu);
 }else closeLangMenu();
 }
@@ -552,17 +442,10 @@ function closeLangMenu(){
 document.getElementById("langMenu").classList.add("hidden");
 document.getElementById("langBtn").setAttribute("aria-expanded","false");
 }
-
 window.addEventListener("resize",positionLangMenu);
 window.addEventListener("scroll",positionLangMenu,true);
-
-document.addEventListener("click",event=>{
-const wrap=document.getElementById("langWrap");
-if(!wrap.contains(event.target))closeLangMenu();
-});
-document.addEventListener("keydown",event=>{
-if(event.key==="Escape")closeLangMenu();
-});
+document.addEventListener("click",event=>{if(!document.getElementById("langWrap").contains(event.target))closeLangMenu()});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeLangMenu()});
 
 function applyLanguage(){
 document.querySelectorAll("[data-i18n]").forEach(el=>{
@@ -573,36 +456,49 @@ if(s)s.placeholder=t("search");
 document.getElementById("switchText").innerHTML=isSignup
 ?`Hesabın var? <a href="#" onclick="toggleAuth();return false" style="color:var(--red)">Daxil ol</a>`
 :`Hesabın yoxdur? <a href="#" onclick="toggleAuth();return false" style="color:var(--red)">Qeydiyyat</a>`;
-renderMovies(movies,"homeMovies");
-renderFavorites();
-renderContinue();
-updateFavoriteButton();
+renderMovies(movies,"homeMovies");renderFavorites();renderContinue();renderHistory();updateFavoriteButton();
 }
 
 function toggleTheme(){
 document.body.classList.toggle("light");
 const light=document.body.classList.contains("light");
-localStorage.setItem("karevizyon_theme",light?"light":"dark");
-updateThemeIcon();
+localStorage.setItem("karevizyon_theme",light?"light":"dark");updateThemeIcon();
 }
 function loadTheme(){
 const light=localStorage.getItem("karevizyon_theme")==="light";
-document.body.classList.toggle("light",light);
-updateThemeIcon();
+document.body.classList.toggle("light",light);updateThemeIcon();
 }
 
 function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function safeUrl(v){try{const u=new URL(v);return ["http:","https:"].includes(u.protocol)?u.href:""}catch{return ""}}
 function isAdmin(){return !!(currentUser?.email&&currentUser.email.toLowerCase()===ADMIN_EMAIL)}
 
+function stopWatchPlayback(save=true){
+const video=document.getElementById("watchVideo");
+if(save&&currentMovie)saveProgress().catch(e=>console.warn("İzləmə irəliləyişi yadda saxlanmadı:",e));
+clearTimeout(progressTimer);progressTimer=null;
+stopAdPlayback();
+video.pause();
+video.removeAttribute("src");
+video.load();
+}
+
 function showPage(name){
+const watchPage=document.getElementById("watchPage");
+const leavingWatch=!watchPage.classList.contains("hidden")&&name!=="watch";
+if(leavingWatch)stopWatchPlayback(true);
+
 if(name==="profile"&&!currentUser){showPage("auth");return}
+if(name==="history"&&!currentUser){showPage("auth");return}
 if(name==="admin"&&!isAdmin()){alert(t("adminOnly"));showPage("home");return}
+
 document.querySelectorAll("main section[id$='Page']").forEach(s=>s.classList.add("hidden"));
 const page=document.getElementById(name+"Page");
 if(page)page.classList.remove("hidden");
+
 if(name==="films")searchMovies();
 if(name==="favorites")renderFavorites();
+if(name==="history")renderHistory();
 if(name==="admin"){backAdmin();fillEpisodeMovieSelect();fillAdTargetMovieSelect();loadAdminData();loadAdminUsers();loadAdminEpisodes()}
 if(name==="profile")loadProfile();
 window.scrollTo(0,0);
@@ -648,8 +544,7 @@ isSignup=!isSignup;
 document.getElementById("authTitle").textContent=isSignup?"Qeydiyyatdan keç":"Hesaba daxil ol";
 document.getElementById("authSubmit").textContent=isSignup?"Qeydiyyat":"Daxil ol";
 document.getElementById("usernameWrap").classList.toggle("hidden",!isSignup);
-applyLanguage();
-document.getElementById("message").textContent="";
+applyLanguage();document.getElementById("message").textContent="";
 }
 
 async function submitAuth(){
@@ -672,26 +567,19 @@ if(result.error)message.textContent="Xəta: "+result.error.message;
 }
 
 async function logout(){
+stopWatchPlayback(true);
 await db.auth.signOut();
-currentUser=null;
-favorites.clear();
-progressRows=[];
-updateAccount();
-showPage("home");
-renderContinue();
-renderFavorites();
+currentUser=null;favorites.clear();progressRows=[];
+updateAccount();showPage("home");renderContinue();renderFavorites();renderHistory();
 }
 
 async function loadMovies(){
 const {data,error}=await db.from("movies").select("*").order("created_at",{ascending:false});
 if(error){console.error(error);return}
 movies=data||[];
-renderMovies(movies,"homeMovies");
-renderMovies(movies,"allMovies");
+renderMovies(movies,"homeMovies");renderMovies(movies,"allMovies");
 if(isAdmin())renderAdminMovies();
-fillEpisodeMovieSelect();
-fillAdTargetMovieSelect();
-await loadAds();
+fillEpisodeMovieSelect();fillAdTargetMovieSelect();await loadAds();
 }
 
 function movieCard(m,admin=false){
@@ -723,9 +611,7 @@ db.from("watch_progress").select("*").eq("user_id",currentUser.id).order("update
 ]);
 if(!f.error)favorites=new Set((f.data||[]).map(x=>x.movie_id));
 if(!p.error)progressRows=p.data||[];
-renderFavorites();
-renderContinue();
-renderMovies(movies,"homeMovies");
+renderFavorites();renderContinue();renderHistory();renderMovies(movies,"homeMovies");
 if(!document.getElementById("filmsPage").classList.contains("hidden"))searchMovies();
 }
 
@@ -742,6 +628,16 @@ document.getElementById("continueMovies").innerHTML=html||`<p class="muted">${t(
 document.getElementById("profileContinue").innerHTML=html||`<p class="muted">${t("noContinue")}</p>`;
 }
 
+function renderHistory(){
+const target=document.getElementById("historyMovies");if(!target)return;
+if(!currentUser){target.innerHTML=`<p class="muted">${t("loginRequired")}</p>`;return}
+const rows=progressRows.filter(p=>p.position_seconds>0).map(p=>({movie:movies.find(m=>m.id===p.movie_id),progress:p})).filter(x=>x.movie);
+target.innerHTML=rows.length?rows.map(x=>{
+const percent=x.progress.duration_seconds>0?Math.min(100,x.progress.position_seconds/x.progress.duration_seconds*100):0;
+return `<div class="movie" onclick="resumeMovie('${x.movie.id}','${x.progress.episode_id||""}')"><img src="${escapeHtml(safeUrl(x.movie.poster_url))}" alt="${escapeHtml(x.movie.title)}"><div class="movie-info"><h3>${escapeHtml(x.movie.title)}</h3><p>${x.progress.episode_id?"Serial bölümü":"Film"}</p><div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div><p>${new Date(x.progress.updated_at).toLocaleString()}</p><p>${t("resume")}</p></div></div>`;
+}).join(""):`<p class="muted">İzləmə tarixçən hələ boşdur.</p>`;
+}
+
 async function toggleFavoriteFor(id){
 if(!currentUser){alert(t("loginRequired"));showPage("auth");return}
 if(favorites.has(id)){
@@ -753,8 +649,7 @@ const {error}=await db.from("favorites").insert({user_id:currentUser.id,movie_id
 if(error){alert(error.message);return}
 favorites.add(id);
 }
-renderFavorites();
-renderMovies(movies,"homeMovies");
+renderFavorites();renderMovies(movies,"homeMovies");
 if(!document.getElementById("filmsPage").classList.contains("hidden"))searchMovies();
 if(currentMovie)updateFavoriteButton();
 }
@@ -785,8 +680,7 @@ currentEpisodes=data||[];
 if(currentEpisodes.length){
 document.getElementById("episodesArea").classList.add("hidden");
 document.getElementById("singleVideoArea").classList.remove("hidden");
-renderEpisodes();
-await playEpisode(currentEpisodes[0].id);
+renderEpisodes();await playEpisode(currentEpisodes[0].id);
 }else{
 document.getElementById("episodesArea").classList.add("hidden");
 document.getElementById("singleVideoArea").classList.remove("hidden");
@@ -828,6 +722,7 @@ if(!currentEpisodes.length)return;
 await saveProgress();
 const video=document.getElementById("watchVideo");
 clearTimeout(progressTimer);video.pause();video.removeAttribute("src");video.load();currentEpisode=null;
+stopAdPlayback();
 document.getElementById("singleVideoArea").classList.add("hidden");
 document.getElementById("episodesArea").classList.remove("hidden");
 document.getElementById("watchTitle").textContent=currentMovie.title;
@@ -871,7 +766,7 @@ else result=await db.from("watch_progress").insert(values).select().single();
 if(result.error){console.warn(result.error.message);return}
 if(existing)Object.assign(existing,values);
 else if(result.data)progressRows.unshift(result.data);
-renderContinue();
+renderContinue();renderHistory();
 }
 
 /* REKLAM SİSTEMİ */
@@ -902,8 +797,7 @@ const overlay=document.getElementById("adPlayer"),adVideo=document.getElementByI
 const delay=Math.max(0,Number(activeAd.skip_after_seconds??5));
 overlay.classList.remove("hidden");skip.disabled=delay>0;skip.textContent=delay>0?`Reklamı keç (${delay})`:"Reklamı keç";
 countdown.textContent="Reklam oynayır...";
-const target=safeUrl(activeAd.target_url);
-const adId=activeAd.id;
+const target=safeUrl(activeAd.target_url),adId=activeAd.id;
 linkWrap.innerHTML=target?`<a class="ad-target-link" href="${escapeHtml(target)}" target="_blank" rel="noopener noreferrer" onclick="adClick('${escapeHtml(adId)}')">Reklam linkinə keç →</a>`:"";
 adVideo.pause();adVideo.removeAttribute("src");adVideo.src=activeAd.video_url;adVideo.load();
 adVideo.onended=()=>finishCurrentAd(false);adVideo.onerror=()=>finishCurrentAd(false);
@@ -930,9 +824,11 @@ playNextAd();
 }
 
 function stopAdPlayback(){
-clearInterval(adSkipTimer);adQueue=[];activeAd=null;adFinishCallback=null;adIsPlaying=false;
-const adVideo=document.getElementById("adVideoPlayer");adVideo.pause();adVideo.removeAttribute("src");adVideo.load();
-document.getElementById("adPlayer").classList.add("hidden");
+clearInterval(adSkipTimer);adSkipTimer=null;adQueue=[];activeAd=null;adFinishCallback=null;adIsPlaying=false;
+const adVideo=document.getElementById("adVideoPlayer");
+if(adVideo){adVideo.pause();adVideo.removeAttribute("src");adVideo.load();adVideo.onended=null;adVideo.onerror=null}
+const overlay=document.getElementById("adPlayer");
+if(overlay)overlay.classList.add("hidden");
 }
 
 document.getElementById("skipAdBtn").addEventListener("click",()=>{
@@ -988,6 +884,12 @@ return;
 await playNextEpisodeAfterEnd();
 });
 
+/* Səhifə bağlananda və ya başqa tətbiqə keçəndə videonu dayandır */
+window.addEventListener("pagehide",()=>{
+const watchPage=document.getElementById("watchPage");
+if(!watchPage.classList.contains("hidden"))stopWatchPlayback(true);
+});
+
 /* REYTİNQ VƏ ŞƏRHLƏR */
 async function loadReviews(){
 if(!currentMovie)return;
@@ -1006,8 +908,7 @@ const rating=Number(document.getElementById("reviewRating").value),comment=docum
 const {error}=await db.from("reviews").upsert({user_id:currentUser.id,movie_id:currentMovie.id,rating,comment},{onConflict:"user_id,movie_id"});
 if(error){alert(error.message);return}
 document.getElementById("reviewComment").value="";
-alert(t("reviewSent"));
-await loadReviews();
+alert(t("reviewSent"));await loadReviews();
 }
 
 /* ADMİN: FİLM VƏ BÖLÜMLƏR */
@@ -1062,8 +963,7 @@ const title=prompt("Yeni film adı:",m.title);if(title===null)return;
 const genre=prompt("Janr:",m.genre||"");if(genre===null)return;
 const description=prompt("Açıqlama:",m.description||"");if(description===null)return;
 const {error}=await db.from("movies").update({title:title.trim(),genre:genre.trim(),description:description.trim()}).eq("id",id);
-if(error){alert(error.message);return}
-await loadMovies();
+if(error){alert(error.message);return}await loadMovies();
 }
 
 async function deleteMovie(id){
@@ -1250,18 +1150,13 @@ currentUser=session?.user||null;
 updateAccount();
 if(currentUser)setTimeout(async()=>{await loadMovies();await loadUserData()},0);
 else{
-favorites.clear();
-progressRows=[];
-renderFavorites();
-renderContinue();
-renderMovies(movies,"homeMovies");
+favorites.clear();progressRows=[];
+renderFavorites();renderContinue();renderHistory();renderMovies(movies,"homeMovies");
 }
 });
 
 (async function init(){
-loadTheme();
-applyLanguage();
-updateAdMediaFields();
+loadTheme();applyLanguage();updateAdMediaFields();
 document.querySelectorAll("[data-lang]").forEach(b=>{
 b.classList.toggle("selected",b.dataset.lang===language);
 b.querySelector(".lang-check").textContent=b.dataset.lang===language?"✓":"";
@@ -1269,8 +1164,7 @@ b.querySelector(".lang-check").textContent=b.dataset.lang===language?"✓":"";
 const {data,error}=await db.auth.getSession();
 if(error)console.error(error);
 currentUser=data.session?.user||null;
-updateAccount();
-await loadMovies();
+updateAccount();await loadMovies();
 if(currentUser)await loadUserData();
 })();
 </script>
